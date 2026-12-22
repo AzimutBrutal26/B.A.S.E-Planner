@@ -376,7 +376,7 @@ html body #dwrap{right:76px;top:46px}
 html body #sbar{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
 html body #lbtn,html body #mbtn{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
 html body #langsel #lsm button.on{background-color:var(--f2,#d6ddd8)!important;color:inherit!important}html.dk body #langsel #lsm button.on{background-color:#2d393e!important}
-.slp{width:21px;height:41px;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}.slp svg{display:block}
+.slp{width:28px;height:53px;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}.slp svg{display:block}
 html body #dwrap{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
 html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group{border:0!important;border-radius:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
 html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group button+button{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
@@ -421,6 +421,8 @@ html body #bwin #mcfg,html body #bwin #lcfg{width:auto!important;padding:0!impor
 html body #bwin #lcfg{border-top:1px solid var(--line)!important;padding-top:8px!important}
 #bwin #lcx{display:none!important}
 @media(max-width:799px){#bwin{max-height:calc(100svh - var(--ph) - 160px)}}
+#cm .ca{display:flex;gap:6px;margin-top:6px}#cm .ca button{flex:1;padding:5px 6px;font-size:12px;white-space:nowrap}
+#cm .ca .pn{width:10px;height:13px;margin-right:6px;vertical-align:-2px}
 </style>
 
 
@@ -585,7 +587,7 @@ map.on('error',e=>{
 $('bl').onchange=e=>{const on=BG[e.target.value]||[];BL.forEach(id=>map.setLayoutProperty(id,'visibility',on.includes(id)?'visible':'none'))};
 
 const mk=(c)=>{const el=document.createElement('div');el.className='slp';
- el.innerHTML='<svg viewBox="0 0 18 34" width="21" height="41" aria-hidden="true"><path d="M9 33 C9 33 1.600 20.500 1.600 10.600 A7.400 7.400 0 1 1 16.400 10.600 C16.400 20.500 9 33 9 33Z" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="9" cy="10.600" r="2.600" fill="#fff"/></svg>';
+ el.innerHTML='<svg viewBox="0 0 18 34" width="28" height="53" aria-hidden="true"><path d="M9 33 C9 33 1.600 20.500 1.600 10.600 A7.400 7.400 0 1 1 16.400 10.600 C16.400 20.500 9 33 9 33Z" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="9" cy="10.600" r="2.800" fill="#fff"/></svg>';
  return new maplibregl.Marker({element:el,anchor:'bottom',draggable:true})};
 const mJ=mk('#94583a'),mT=mk('#8795a3');
 function setMode(m){state.mode=m;$('md').classList.toggle('on',m=='d');$('mj').classList.toggle('on',m=='j');$('mt').classList.toggle('on',m=='t');$('amj').classList.toggle('on',m=='j');$('amt').classList.toggle('on',m=='t');if(m&&m!='w'&&m!='d'){if(typeof setApMode=='function')setApMode(false);if(typeof mwSetMode=='function')mwSetMode(false)}$('mw').classList.toggle('on',m=='w');
@@ -1694,9 +1696,10 @@ function openCM(q,cx,cy,ttl,del){
   cm.innerHTML='<div class="ct"><span>'+(ttl||LT('Point sélectionné','Selected point'))+'</span><button id="cmx" aria-label="Close">✕</button></div>'+
    rows().concat([[LT('Altitude','Elevation'),alt===undefined?'…':alt===null?LT('indisponible','unavailable'):AL(alt)],[LT('Commune','Municipality'),pl===undefined?'…':pl||LT('inconnue','unknown')]])
    .map(r=>'<div class="cr" data-v="'+esc(r[1])+'"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>').join('')+
-   '<div style="font-size:11px;color:#5d6f70;margin-top:4px">'+LT('Touche une ligne pour la copier.','Tap a line to copy it.')+'</div>'+(del?'<div class="cd" id="cmdel">'+LT('🗑 Supprimer','🗑 Delete')+'</div>':'');
+   (!del&&!ttl?'<div class="ca"><button data-a="j">'+'<svg class="pn" viewBox="0 0 12 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 0C2.700 0 0 2.600 0 5.800 0 10 6 16 6 16s6-6 6-10.200C12 2.600 9.300 0 6 0Zm0 8.200a2.400 2.400 0 1 1 0-4.800 2.400 2.400 0 0 1 0 4.800Z"/></svg>'+(DM=='p'?LT('Décollage ici','Take-off here'):LT('Exit ici','Exit here'))+'</button><button data-a="t">'+'<svg class="pn" viewBox="0 0 12 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 0C2.700 0 0 2.600 0 5.800 0 10 6 16 6 16s6-6 6-10.200C12 2.600 9.300 0 6 0Zm0 8.200a2.400 2.400 0 1 1 0-4.800 2.400 2.400 0 0 1 0 4.800Z"/></svg>'+LT('Posé ici','Landing here')+'</button></div>':'')+'<div style="font-size:11px;color:#5d6f70;margin-top:4px">'+LT('Touche une ligne pour la copier.','Tap a line to copy it.')+'</div>'+(del?'<div class="cd" id="cmdel">'+LT('🗑 Supprimer','🗑 Delete')+'</div>':'');
   if(del)$('cmdel').onclick=()=>{hideCM();del()};
   $('cmx').onclick=hideCM;
+  cm.querySelectorAll('.ca button').forEach(b=>b.onclick=()=>{hideCM();placeAs(q,b.dataset.a)});
   cm.querySelectorAll('.cr').forEach(el=>el.onclick=()=>{const v=el.dataset.v;try{navigator.clipboard.writeText(v)}catch(e){}
    const sp=el.lastChild,o=sp.textContent;sp.textContent=LT('copié ✓','copied ✓');setTimeout(()=>{if(sp.isConnected)sp.textContent=o},900)})};
  paint(undefined,undefined);cm.hidden=false;
