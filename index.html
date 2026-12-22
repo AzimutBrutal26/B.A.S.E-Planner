@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{if(localStorage.getItem('th')!='lt')document.documentElement.classList.add('dk')}catch(e){document.documentElement.classList.add('dk')}</script>
-<title>Base Planner</title>
+<title>Base Planner – prototype</title>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
@@ -91,7 +91,7 @@ body.acc .cur{display:none}
 .mrs{margin:6px 0 2px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.5)}.mrs .at{display:flex;align-items:center;gap:6px;font-weight:700}.mrs .at i{width:18px;height:4px;border-radius:2px;display:inline-block}
 .mwp{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid;font:bold 10px/14px system-ui;text-align:center;color:#1c2b2d;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 #nsw .tk{background:#6f98b3}#nsw[data-d=n] .tk{background:#c98a4e}
-.tg[data-d=l] .tl[data-s=l],.tg[data-d=n] .tl[data-s=n]{opacity:1}
+.tg[data-d=c] .tl[data-s=c],.tg[data-d=l] .tl[data-s=l],.tg[data-d=n] .tl[data-s=n]{opacity:1}
 .tg .tl{opacity:.45}.tg[data-d=b] .tl[data-s=b],.tg[data-d=p] .tl[data-s=p]{opacity:1}
 [hidden]{display:none!important}
 .sep{border:0;border-top:3px solid #000;margin:12px 0}
@@ -297,16 +297,88 @@ html.dk #phd{border-bottom-color:#6b7a80}
 #cm{color:var(--ink)}html.dk #cm .ct,html.dk #cm .cr span:last-child{color:var(--ink)}
 /* zones de travail légèrement transparentes */
 @media(min-width:800px){#map{inset:0!important}}
-#panel{background:color-mix(in srgb,var(--bg) 84%,transparent)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#panel{background:color-mix(in srgb,var(--bg) 90%,transparent)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #phd{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}
-#msw button.on,html.dk #msw button.on{background:color-mix(in srgb,var(--bg) 84%,transparent)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#msw button.on,html.dk #msw button.on{background:color-mix(in srgb,var(--bg) 90%,transparent)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #ov{background:rgba(255,255,255,.84)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}html.dk #ov{background:rgba(29,38,42,.82)!important}
+.wpm,.mwp{cursor:pointer!important;transition:box-shadow .12s}.wpm:hover,.mwp:hover{box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 10px 6px rgba(255,255,255,.55)}
+#wsw .tk{background:#6f98b3}#wsw[data-d=x] .tk{background:#a78f6b}
+#phd #wsw{justify-self:end;grid-column:2;font-size:10.5px;gap:4px}#phd #wsw .tk{width:32px;height:17px;border-radius:9px}#phd #wsw .tk i{top:2px;left:2px;width:13px;height:13px}#phd #wsw[data-d=x] .tk i{transform:translateX(15px)}
+#wsw[hidden]{display:none!important}.lb[hidden]{display:none!important}
+#dwrap{position:absolute;top:10px;z-index:6;height:30px;display:flex;align-items:center;padding:0 10px;border-radius:15px;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.35);right:92px}
+@media(min-width:800px){#dwrap{right:504px}body.pc #dwrap{right:132px}}
+#dwrap #dsw{font-size:10.5px;gap:4px}#dwrap #dsw .tk{width:32px;height:17px;border-radius:9px}#dwrap #dsw .tk i{top:2px;left:2px;width:13px;height:13px}#dwrap #dsw[data-d=p] .tk i{transform:translateX(15px)}
 /* panneau fermé */
 body.pc #panel{display:none}
 body.pc #map{inset:0}body.pc #gm{inset:0}
 @media(min-width:800px){body.pc #msw{right:0}body.pc #ov{right:10px}body.pc #rulw{right:10px}}
 @media(max-width:799px){body.pc #msw{bottom:0}body.pc #blw,body.pc #ov,body.pc #rulw{bottom:26px}body.pc .maplibregl-ctrl-bottom-left{bottom:16px}body.pc #set{max-height:calc(100% - 70px)}}
 @media(min-width:800px){}
+/* ---- boutons à plat : sans ombre, sans relief, angles droits ---- */
+html body button:not([class*=maplibregl]):not(.maplibregl-popup-close-button):not(#lang):not(#inf){border-radius:0!important;box-shadow:none!important;background-image:none!important;text-shadow:none!important;transform:none!important;filter:none!important;background-color:var(--f1,#e9eeea)!important;transition:background-color .12s!important}
+html.dk body button:not([class*=maplibregl]):not(.maplibregl-popup-close-button):not(#lang):not(#inf){background-color:var(--f1,#3a474d)!important}
+html body button:not([class*=maplibregl]):not(#lang):not(#inf):hover{background-color:var(--f2,#d6ddd8)!important}
+html.dk body button:not([class*=maplibregl]):not(#lang):not(#inf):hover{background-color:var(--f2,#2d393e)!important}
+html body button.on:not([class*=maplibregl]):not(#lang):not(#inf){background-color:#3b484d!important;color:#fff!important}
+html.dk body button.on:not([class*=maplibregl]):not(#lang):not(#inf){background-color:#e3eae7!important;color:#10181b!important}
+html body #msw button,html body #msw button.on{border-radius:0!important;box-shadow:none!important}
+html body #msw button:not(.on){background-color:#d6ddd8!important}html.dk body #msw button:not(.on){background-color:#2d393e!important}
+html body #msw button.on,html.dk body #msw button.on{background-color:color-mix(in srgb,var(--bg) 90%,transparent)!important;color:var(--ink)!important}
+html body #panel .wpr button,html body #panel button.dl,html body #lcfg>button:not(#lcx){border-radius:0!important}
+html body #lbtn,html body #mbtn{box-shadow:none!important}
+html body #panel button:not(#lang):not(#inf):not(#gmb):not(#x1):not(#x2),html body #set button:not(#lang):not(#inf):not(#gmb):not(#x1):not(#x2),html body #panel button.dl,html body #panel .wpr button{border-radius:0!important}
+html body #panel select,html body #set select,html body select{border-radius:0!important;box-shadow:none!important;background-image:none!important;background-color:var(--f1,#e9eeea)!important;border:1px solid #9fada7;transition:background-color .12s}
+html.dk body #panel select,html.dk body #set select,html.dk body select{background-color:var(--f1,#3a474d)!important;border-color:#4a5a61}
+html body select:hover{background-color:var(--f2,#d6ddd8)!important}html.dk body select:hover{background-color:var(--f2,#2d393e)!important}
+html body #panel .tk,html body #panel .tk i,html body #set .tk,html body #set .tk i{border-radius:0!important}
+html body #bls .bo,html body #bls .bo.on{text-shadow:0 1px 3px #000,0 0 3px #000!important;color:#fff!important}
+html.dk body #bls button.bo:not(#lang):not(#inf):not(#x1),html body #bls button.bo.on:not(#lang):not(#inf):not(#x1),html.dk body #bls button.bo.on:not(#lang):not(#inf):not(#x1){color:#fff!important;text-shadow:0 1px 3px #000,0 0 3px #000!important}
+html body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),html body textarea,html body #panel input:not([type=range]):not([type=checkbox]),html body #set input:not([type=range]):not([type=checkbox]){border-radius:0!important}
+html body #panel label span[style*=border-radius],html body #panel span[style*=border-radius]{border-radius:0!important}
+/* sélecteurs de fond de carte / calques : vignettes 2 fois plus petites (4 par ligne) */
+#bls{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+#lcfg{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+#bls .bo{padding:3px 4px!important;font-size:8.5px!important;line-height:1.1!important}
+#bls .bo.on{outline-width:2px!important;outline-offset:-2px!important}
+#lcfg>button:not(#lcx){padding:2px!important;font-size:8.5px!important;line-height:1.1!important;gap:2px!important}
+#lcfg .ei{font-size:16px!important}#lcfg .ei svg{width:20px!important;height:20px!important}
+#bls .bo{font-size:8px!important;overflow-wrap:anywhere;letter-spacing:-.1px}
+#bls .bo{font-size:7.5px!important;padding:3px 2px!important;overflow-wrap:normal!important;letter-spacing:-.2px}
+html body #sbar button:not(#lang):not(#inf):not(#x1){border-radius:19px!important}
+#lbrow{margin-top:12px!important}
+#mcfg,#lcfg{width:min(310px,calc(100vw - 20px))!important}
+#bls .bo{font-size:9px!important;padding:3px 3px!important;letter-spacing:-.15px}
+.cur{width:34px!important;height:26px!important;border:0!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 26%22%3E%3Cpath d=%22M3 9 Q17 2 31 9 L29 21 Q17 17 5 21Z%22 fill=%22%23fff%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.600 6.900L9.600 19.500M14.200 5.200L14.500 18.400M19.800 5.200L19.500 18.400M25.400 6.900L24.400 19.500%22 stroke=%22%23000%22 stroke-width=%221.100%22 fill=%22none%22/%3E%3Cpath d=%22M3 9Q1.500 15 5 21M31 9Q32.500 15 29 21%22 stroke=%22%23000%22 stroke-width=%221.600%22 fill=%22none%22/%3E%3C/svg%3E") center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));transition:filter .12s;cursor:pointer!important}
+.cur:hover{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px rgba(255,255,255,.8))}
+body.wsm .cur{width:40px!important;height:40px!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cg fill=%22%23fff%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 10.500 L1.800 16.800 L2.800 20.500 Q9.500 21.500 17 25.500Z%22/%3E%3Cpath d=%22M23 10.500 L38.200 16.800 L37.200 20.500 Q30.500 21.500 23 25.500Z%22/%3E%3Cpath d=%22M17.500 22 L8.500 39 Q20 34.500 31.500 39 L22.500 22Z%22/%3E%3Cpath d=%22M17.300 9.500 Q20 8.500 22.700 9.500 L22.300 26 L17.700 26Z%22/%3E%3Ccircle cx=%2220%22 cy=%225.300%22 r=%223.300%22/%3E%3C/g%3E%3Cpath d=%22M17.400 12.500 L17.700 24 M22.600 12.500 L22.300 24 M20 28 L20 36.500%22 stroke=%22%23000%22 stroke-width=%221%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M16.500 11.200 L3.500 17.300 M23.500 11.200 L36.500 17.300%22 stroke=%22%23000%22 stroke-width=%22.8%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/contain no-repeat!important}
+html body .maplibregl-marker:not(.cur):not(.wpm):not(.mwp){cursor:pointer;transition:filter .12s}
+html body .maplibregl-marker:not(.cur):not(.wpm):not(.mwp):hover{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px rgba(255,255,255,.8))}
+body.pgm .cur{width:46px!important;height:29px!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 30%22%3E%3Cpath d=%22M2.500 18 Q6 6 24 4.500 Q42 6 45.500 18 Q46 21.500 43.500 21.500 Q24 12.500 4.500 21.500 Q2 21.500 2.500 18Z%22 fill=%22%23fff%22 stroke=%22%23000%22 stroke-width=%221.700%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 8.500 L7.800 19.200 M14.500 6.300 L13.600 17.300 M19.500 5.200 L19.100 15.800 M24 4.800 L24 15 M28.500 5.200 L28.900 15.800 M33.500 6.300 L34.400 17.300 M39 8.500 L40.200 19.200%22 stroke=%22%23000%22 stroke-width=%221.100%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/contain no-repeat!important}
+#lang{display:none!important}
+#langsel{position:absolute;top:10px;right:10px;z-index:6;height:30px;width:92px;padding:0 4px 0 8px;font-size:12.5px;border-radius:0!important}
+@media(min-width:800px){#langsel{right:416px}body.pc #langsel{right:44px}}
+html body #dwrap{right:10px;top:46px;border-radius:0!important}
+@media(min-width:800px){html body #dwrap{right:514px;top:10px}html body.pc #dwrap{right:142px}html body:not(.pc) #sbar{width:min(335px,calc(100vw - 380px - 290px))!important}}
+html body #dwrap #dsw .tk,html body #dwrap #dsw .tk i{border-radius:0!important}
+html body #sbar{border-radius:0!important}
+html body #sbar button:not(#lang):not(#inf):not(#x1){border-radius:0!important}
+html body #langsel{position:absolute;top:10px;right:10px;z-index:6;width:62px;height:30px;padding:0;border:0!important;background:none;box-shadow:none}
+@media(min-width:800px){html body #langsel{right:416px}html body.pc #langsel{right:44px}}
+html body #langsel #lsb{width:62px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:space-between;border:0!important;border-radius:0!important;box-shadow:0 1px 4px rgba(0,0,0,.35)!important}
+#langsel .lf{display:block;width:30px;height:20px;border:0;border-radius:0;opacity:1;box-shadow:none;overflow:hidden}#langsel .lf svg{display:block}
+#langsel .lsc{font-size:11px;opacity:.8}
+html body #langsel #lsm{position:absolute;top:32px;left:0;width:62px;display:flex;flex-direction:column;gap:0;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+html body #langsel #lsm button{width:62px;height:30px;padding:0 6px;display:flex;align-items:center;border:0!important;border-radius:0!important;box-shadow:none!important}
+#langsel #lsm[hidden]{display:none}
+html body #dwrap{right:76px;top:46px}
+@media(min-width:800px){html body #dwrap{right:484px;top:10px}html body.pc #dwrap{right:112px}}
+html body #sbar{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
+html body #lbtn,html body #mbtn{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
+html body #langsel #lsm button.on{background-color:var(--f2,#d6ddd8)!important;color:inherit!important}html.dk body #langsel #lsm button.on{background-color:#2d393e!important}
+.slp{width:21px;height:41px;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}.slp svg{display:block}
+html body #dwrap{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
+html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group{border:0!important;border-radius:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
+html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group button+button{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
 </style>
 
 
@@ -317,16 +389,22 @@ body.pc #map{inset:0}body.pc #gm{inset:0}
 </head><body>
 <div id="map"></div>
 <div id="set" hidden><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b>Paramètres</b><button id="setx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px">✕</button></div><label>Thème <select id="thm" style="flex:none;width:auto;padding:4px 8px"><option value="dk">Sombre</option><option value="lt">Clair</option></select></label>
-<label style="display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px">Unité d’altitude <select id="aun" style="flex:none;width:auto;padding:4px 8px"><option value="m">Mètres</option><option value="ft">Pieds</option></select></label><div style="margin:6px 0 2px;display:flex;align-items:center;gap:8px;justify-content:space-between"><b>Valeurs par défaut du mode</b><div id="dsw2" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="b"><span class="tl" data-s="b">Base</span><span class="tk"><i></i></span><span class="tl" data-s="p">Parapente</span></div></div>
+<label style="display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px">Unité d’altitude <select id="aun" style="flex:none;width:auto;padding:4px 8px"><option value="m">Mètres</option><option value="ft">Pieds</option></select></label><div style="margin:6px 0 2px;display:flex;align-items:center;gap:8px;justify-content:space-between"><b>Valeurs par défaut du mode</b></div>
 <label>Finesse mini par défaut <input id="fmindef" type="number" min="0.1" max="12" step="0.1" style="width:70px;padding:4px"></label>
 <label>Finesse par défaut <input id="fdef" type="number" min="0.1" max="12" step="0.1" style="width:70px;padding:4px"></label><small style="display:block">Enregistrée sur cet appareil ; le curseur repart de cette valeur à l’ouverture.</small>
 <label>Finesse max par défaut <input id="fmdef" type="number" min="0.1" max="12" step="0.1" style="width:70px;padding:4px"></label>
+<div id="sWs"><label>Finesse mini wingsuit par défaut <input id="fmindefW" type="number" min="0.1" max="12" step="0.1" style="width:70px;padding:4px"></label>
+<label>Finesse wingsuit par défaut <input id="fdefW" type="number" min="0.1" max="12" step="0.1" style="width:70px;padding:4px"></label>
+<label>Finesse max wingsuit par défaut <input id="fmdefW" type="number" min="0.1" max="12" step="0.1" style="width:70px;padding:4px"></label></div>
 <label>Marge de survol par défaut (m) <input id="mdef" type="number" min="0" max="100" step="1" style="width:70px;padding:4px"></label>
-<div id="sLb"><label>Raccourci sélectionné par défaut <select id="ldef" style="flex:none;width:auto;padding:4px 8px"><option value="sl">Static-line</option><option value="hh">À la main</option><option value="st">Rangé</option><option value="sg">Slick GH</option><option value="ws">Wingsuit</option></select></label>
+<div id="sLb"><label>Raccourci sélectionné par défaut <select id="ldef" style="flex:none;width:auto;padding:4px 8px"><option value="sl">Static-line</option><option value="hh">À la main</option><option value="st">Rangé</option><option value="sg">Slick GH</option></select></label>
+<label>Raccourci wingsuit sélectionné par défaut <select id="ldefW" style="flex:none;width:auto;padding:4px 8px"><option value="p2">Tracksuit</option><option value="mo">Monopièce</option><option value="ws">Wingsuit</option></select></label>
 <label>Perte de hauteur Static-line (m) <input id="lsl" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label>
 <label>Perte de hauteur À la main (m) <input id="lhh" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label>
 <label>Perte de hauteur Rangé (m) <input id="lst" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label>
 <label>Perte de hauteur Slick GH (m) <input id="lsg" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label>
+<label>Perte de hauteur Tracksuit (m) <input id="lp2" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label>
+<label>Perte de hauteur Monopièce (m) <input id="lmo" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label>
 <label>Perte de hauteur Wingsuit (m) <input id="lws" type="number" min="0" max="1000" step="1" style="width:70px;padding:4px"></label></div>
 <label id="sLp" hidden>Perte de hauteur par défaut (m) <input id="lp" type="number" min="0" max="50" step="1" style="width:70px;padding:4px"></label>
 <label>Rayon de calcul (km) <input id="rad" type="number" min="1" max="12" step="0.5" value="3" style="width:70px;padding:4px"></label>
@@ -341,7 +419,7 @@ body.pc #map{inset:0}body.pc #gm{inset:0}
 <div id="blw"><div id="lcfg" hidden><div style="display:flex;justify-content:space-between;align-items:center"><b>Calques</b><button id="lcx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px;width:auto">✕</button></div><select id="lay"><option value="reach">Calque : zones atteignables</option><option value="none">Calque : aucun</option></select><button id="pa" title="Espaces protégés (parcs, réserves…)"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="lm"><rect width="24" height="24" fill="#fff"/><path d="M8 17.500C11 12.500 14 9.500 18.500 6.500" stroke="#000" stroke-width="1.300" fill="none" stroke-linecap="round"/></mask><path mask="url(#lm)" fill="currentColor" d="M21 3C12 3 5 7.500 5 14.500c0 1.500.4 2.700 1 3.800L3 22l1.500.7 3-3.200c1.100.5 2.400.7 3.800.6C19 19.500 21.500 12 21 3z"/></svg></span><span>Espaces protégés</span></button><button id="zsm" title="ZSM Gypaète"><span class="ei"><svg viewBox="0 0.4 24 14.800" style="width:46px;height:36px" aria-hidden="true"><path fill="currentColor" d="M12 5.200c.7 0 1.100.5 1.200 1.200l.3 1.100 3.200-1.800C19 4.500 21 2.800 23 .800c-.4 2.600-1.500 5-3.300 6.800-1.600 1.500-3.700 2.400-5.400 2.600l.8 1.800 1.500 2.500c-1.400-.1-2.400-.6-3-1.500L12 12l-.6 1.200c-.6.900-1.600 1.400-3 1.500l1.500-2.500.8-1.800C8.000 10 5.900 9.100 4.300 7.600 2.500 5.800 1.400 3.400 1 .8c2 2 4 3.700 6.300 4.900l3.200 1.800.3-1.100c.1-.7.500-1.200 1.200-1.200z"/></svg></span><span>ZSM Gypaète</span></button><button id="gpb"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round"><path d="M2 19.500 9.500 6l3 4.500 2-2.500 7.500 11.500z"/><path d="M9.500 6l1.600 3.600-2.600 2.600M14.500 8l1 4-3.500 2"/></svg></span><span>Exits</span></button><button id="gp2"><span class="ei">🗺</span><span>Ma carte</span></button></div><div id="mcfg" hidden><div style="display:flex;justify-content:space-between;align-items:center"><b>Carte</b><button id="mcx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px;width:auto">✕</button></div><select id="bl" hidden>
 <option value="ortho" selected>IGN satellite</option>
 <option value="scan25">IGN Scan 25 (clé IGN requise)</option><option value="topo">OpenTopoMap</option></select><div id="bls"><button class="bo" data-v="ortho">IGN satellite</button><button class="bo" data-v="scan25">IGN Scan 25 (clé IGN requise)</button><button class="bo" data-v="topo">OpenTopoMap</button></div></div><button id="mbtn" title="Carte" aria-label="Carte">🗺</button><button id="lbtn" title="Calques" aria-label="Calques"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.800 8 12 13 21.200 8z" fill="currentColor" fill-opacity=".25"/><path d="M2.800 12.200 12 17.200l9.200-5"/><path d="M2.800 16.200 12 21.200l9.200-5"/></svg></button></div>
-<button id="lang" data-l="fr" aria-label="Langue / Language" title="Langue / Language"><span class="lf fr"><svg viewBox="0 0 3 2" width="100%" height="100%" preserveAspectRatio="none"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span class="lf en"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="none"><clipPath id="ukc1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukc2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukc1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></span></button>
+<div id="langsel"><button id="lsb" aria-label="Langue / Language" title="Langue / Language" aria-haspopup="listbox"><span class="lsf"></span><span class="lsc">▾</span></button><div id="lsm" hidden><button data-l="fr" aria-label="Français"><span class="lsf"></span></button><button data-l="en" aria-label="English"><span class="lsf"></span></button></div></div><div id="dwrap"><div id="dsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="b"><span class="tl" data-s="b">Base</span><span class="tk"><i></i></span><span class="tl" data-s="p">Parapente</span></div></div><button id="lang" data-l="fr" aria-label="Langue / Language" title="Langue / Language"><span class="lf fr"><svg viewBox="0 0 3 2" width="100%" height="100%" preserveAspectRatio="none"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span class="lf en"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="none"><clipPath id="ukc1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukc2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukc1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></span></button>
 <div id="sbar"><button id="gps" style="flex:0 0 auto" title="Ma position" aria-label="Ma position"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M17.2 6.8 14.5 13.5 6.8 17.2 9.5 10.5z" fill="var(--bg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></button>
 <input id="q" placeholder="Lat, lon (45.92, 6.87) ou lieu" aria-label="Recherche de lieu">
 <button id="go">OK</button></div>
@@ -350,7 +428,7 @@ body.pc #map{inset:0}body.pc #gm{inset:0}
 <div id="gm" hidden><div class="gmh"><b>Carte Google Exits</b><a href="https://www.google.com/maps/d/viewer?mid=1aQJGOAsejCzPGXnU82ydeQTHWv4" target="_blank" rel="noopener">Ouvrir à part</a><button id="gmx" aria-label="Fermer">✕</button></div><iframe id="gmf" title="Carte Google My Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div id="ov" hidden><div id="ovr" title="Redimensionner le profil (double-clic : taille d’origine)" aria-label="Redimensionner le profil"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M1 11L11 1M1 6L6 1M1 11.500" stroke="currentColor" stroke-width="1.500" fill="none" stroke-linecap="round"/></svg></div><div class="ovh"><select id="pv" aria-label="Trajectoire"><option value="line">Trajectoire : ligne droite</option><option value="man">Trajectoire : waypoints</option></select><button id="ovc" aria-label="Réduire le profil" title="Réduire le profil">▾</button></div><canvas id="pf"></canvas><div id="pst"></div></div>
 <div id="panel">
-<div id="phd" class="row" style="align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div><h1 id="h1j" style="margin:0">Plan de saut</h1><h1 id="h1a" style="margin:0" hidden>Accès</h1><h1 id="h1s" style="margin:0" hidden>Paramètres</h1></div><div style="display:flex;align-items:center;gap:8px"><div id="dsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="b"><span class="tl" data-s="b">Base</span><span class="tk"><i></i></span><span class="tl" data-s="p">Parapente</span></div></div></div>
+<div id="phd" class="row" style="align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div><h1 id="h1j" style="margin:0">Plan de saut</h1><h1 id="h1a" style="margin:0" hidden>Accès</h1><h1 id="h1s" style="margin:0" hidden>Paramètres</h1></div><div style="display:flex;align-items:center;gap:8px"><div id="wsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="c"><span class="tl" data-s="c">Voile</span><span class="tk"><i></i></span><span class="tl" data-s="x">Track</span></div></div></div>
 <hr class="sep">
 <div id="pj">
 <div class="row"><button id="mj"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19.5 9.5 6l3 4.5 2-2.5 7.5 11.5z"/><path d="M9.5 6l1.6 3.6-2.6 2.6M14.5 8l1 4-3.5 2"/></svg>Exit</button><button id="dj" class="dl" aria-label="Supprimer l’exit" title="Supprimer l’exit">🗑</button><button id="mt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3.5 18h-13z"/><path d="M12 6v2.2M12 11v2.2M12 16v2.2"/></svg>Posé</button><button id="dt" class="dl" aria-label="Supprimer le posé" title="Supprimer le posé">🗑</button><button id="pc" hidden></button></div>
@@ -368,7 +446,7 @@ body.pc #map{inset:0}body.pc #gm{inset:0}
 <label id="lalt">Altitude exacte de l’exit (m)</label>
 <div class="row" style="margin:2px 0;align-items:stretch"><input id="alt" type="number" step="1" inputmode="numeric" placeholder="auto (MNT)" style="flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:center"></div>
 <label>Ajustement de l’altitude de l’exit (si champ vide) <b id="v_dh"></b></label><input id="dh" type="range" min="-50" max="150" step="1" value="0">
-<label>Perte d’altitude à l’exit <b id="v_loss" hidden></b><span style="display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600"><input id="lossn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Perte d’altitude (m)" style="width:68px;padding:2px 6px;text-align:right;border:1px solid #9fada7;border-radius:8px;font:inherit;font-weight:600"><span class="ua">m</span></span></label><div id="lbrow" class="row" style="margin:4px 0"><button class="lb" data-k="sl" style="padding:9px 4px;font-size:13px">Static-line</button><button class="lb" data-k="hh" style="padding:9px 4px;font-size:13px">À la main</button><button class="lb" data-k="st" style="padding:9px 4px;font-size:13px">Rangé</button><button class="lb" data-k="sg" style="padding:9px 4px;font-size:13px">Slick GH</button><button class="lb" data-k="ws" style="padding:9px 4px;font-size:13px">Wingsuit</button></div>
+<label>Perte d’altitude à l’exit <b id="v_loss" hidden></b><span style="display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600"><input id="lossn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Perte d’altitude (m)" style="width:68px;padding:2px 6px;text-align:right;border:1px solid #9fada7;border-radius:8px;font:inherit;font-weight:600"><span class="ua">m</span></span></label><div id="lbrow" class="row" style="margin:4px 0"><button class="lb" data-k="sl" data-m="c" style="padding:9px 4px;font-size:13px">Static-line</button><button class="lb" data-k="hh" data-m="c" style="padding:9px 4px;font-size:13px">À la main</button><button class="lb" data-k="st" data-m="c" style="padding:9px 4px;font-size:13px">Rangé</button><button class="lb" data-k="sg" data-m="c" style="padding:9px 4px;font-size:13px">Slick GH</button><button class="lb" data-k="p2" data-m="w" style="padding:9px 4px;font-size:13px">Tracksuit</button><button class="lb" data-k="mo" data-m="w" style="padding:9px 4px;font-size:13px">Monopièce</button><button class="lb" data-k="ws" data-m="w" style="padding:9px 4px;font-size:13px">Wingsuit</button></div>
 <input id="loss" type="range" min="0" max="1000" step="1" value="40">
 <label>Marge de survol <b id="v_marg" hidden></b><span style="display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600"><input id="margn" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="Marge de survol (m)" style="width:68px;padding:2px 6px;text-align:right;border:1px solid #9fada7;border-radius:8px;font:inherit;font-weight:600"><span class="ua">m</span></span></label><input id="marg" type="range" min="0" max="100" step="1" value="10">
 <hr class="sep">
@@ -421,7 +499,7 @@ const pz=t=>{if(DM!='p'||typeof t!='string')return t;
   :t.replace(/Plan de saut/g,'Plan de vol').replace(/\bExits\b/g,'Décollage').replace(/à l['’]exit\b/gi,m=>m[0]=='À'?'Au décollage':'au décollage').replace(/de l['’]exit\b/gi,m=>m[0]=='D'?'Du décollage':'du décollage').replace(/\bl['’]exit\b/gi,'le décollage').replace(/\bExit\b/g,'Décollage').replace(/\bexit\b/g,'décollage')};
 const LT=(fr,en)=>pz(LANG==='en'?en:fr);
 const MSG={};
-const TR=[ ["Exits","Exits"],["Exits (Google My Maps)","Exits (Google My Maps)"],["Profil","Profile"],["Mesurer","Measure"],["Espaces protégés","Protected areas"],["Ma position","My position"],["Thème","Theme"],["Sombre","Dark"],["Clair","Light"],["Paramètres", "Settings"], ["Fermer", "Close"],["Carte","Map"],["Unité d’altitude","Altitude unit"],["Mètres","Meters"],["Pieds","Feet"],["Réduire le profil","Collapse the profile"],["Supprimer l’exit","Delete the exit"],["Supprimer le posé","Delete the landing"],["Sentiers","Trails"],["Auto","Auto"],["Manuel","Manual"],["Ligne libre","Free line"],["Effacer les points manuels","Clear manual points"],["Itinéraire manuel : touche la carte pour ajouter des points","Manual route: tap the map to add points"],["Ligne droite","Straight line"],["🌿 Espaces protégés","🌿 Protected areas"],["🦅 ZSM Gypaète","🦅 Gypaète ZSM"],["➤ Direction","➤ Heading"],["Direction (°)","Heading (°)"],["Direction de l’exit","Exit heading"],["Effacer la direction","Clear the heading"],["Afficher la catégorie To do","Show the To do category"],["Carte Google perso","Custom Google map"],["Nom du bouton (ex. Spots)","Button name (e.g. Spots)"],["Lien My Maps (facultatif)","My Maps link (optional)"],["Marge de survol (m)","Clearance margin (m)"],["Perte d’altitude (m)","Altitude loss (m)"],["Valeurs par défaut du mode","Default values for mode"],["Perte de hauteur par défaut (m)","Default height loss (m)"],["Parapente","Paraglider"],["Accès (Parking → Exit)", "Access (Parking → Exit)"],["Retour (Posé → Parking)", "Return (Landing → Parking)"],["Accès + retour", "Access + return"],["Exporter", "Export"],["📂 Charger un GPX", "📂 Load a GPX"],["Retirer les GPX chargés", "Remove loaded GPX"],["Itinéraire", "Route"],["Plan de saut", "Jump Plan"],["Accès", "Access"],["🅿 Parking", "🅿 Parking"],["Effacer le parking", "Clear the parking"],["Exporter GPX", "Export GPX"],["⬇ Exporter GPX", "⬇ Export GPX"],["Parking → Exit", "Parking → Exit"],["Posé → Parking", "Landing → Parking"],["Posé","Landing"],["Itinéraires à pied calculés sur le réseau de chemins (IGN, sinon OpenStreetMap). Les dénivelés viennent du modèle d’altitude ; le temps est estimé (5 km/h + 1 h par 600 m de montée). Vérifie toujours l’itinéraire sur le terrain.", "Walking routes computed on the path network (IGN, otherwise OpenStreetMap). Elevation gain comes from the elevation model; time is estimated (5 km/h + 1 h per 600 m of ascent). Always check the route on the ground."],["Avertissement","Warning"],["Légende des zones","Zones legend"],["Légende des exits","Exits legend"],["https://… (adresse(s) des fichiers ZSM, une par ligne)","https://… (address(es) of the ZSM files, one per line)"],["Espaces protégés (parcs, réserves…)","Protected areas (parks, reserves…)"],["Mettre à jour maintenant","Update now"],["ZSM Gypaète","Gypaète ZSM"],["Importer GPX/KML","Import GPX/KML"],["Zones de sensibilité majeure : télécharge les fichiers (cœurs et tampons) sur le","Major sensitivity zones: download the files (cores and buffers) from the"],["site du STAC","STAC website"],["puis importe-les ici. À refaire à chaque mise à jour.","then import them here. Repeat at each update."], ["Effacer exit et posé", "Clear exit and landing"], ["Finesse mini par défaut", "Default min glide ratio"], ["Finesse par défaut", "Default glide ratio"], ["Enregistrée sur cet appareil ; le curseur repart de cette valeur à l’ouverture.", "Saved on this device; the slider starts from this value on launch."], ["Finesse max par défaut", "Default max glide ratio"], ["Marge de survol par défaut (m)", "Default clearance margin (m)"], ["Perte de hauteur Static-line (m)", "Height loss Static-line (m)"], ["Perte de hauteur À la main (m)", "Height loss Hand Held (m)"],["À la main","Hand Held"], ["Perte de hauteur Rangé (m)", "Height loss Stowed (m)"],["Rangé","Stowed"],["Slick GH","Slick SU"],["Perte de hauteur Slick GH (m)","Height loss Slick SU (m)"], ["Rayon de calcul (km)", "Calculation radius (km)"], ["Clé Scan 25 IGN", "IGN Scan 25 key"], ["Importer KML/KMZ", "Import KML/KMZ"], ["Effacer", "Clear"], ["Dans My Maps : menu ⋮ de la carte → Exporter en KML/KMZ, puis importe le fichier ici.", "In My Maps: map ⋮ menu → Export to KML/KMZ, then import the file here."], ["Afficher au démarrage","Show at startup"],["Raccourci sélectionné par défaut","Shortcut selected by default"],["Rafraîchir la carte perso","Refresh the custom map"],["Choisir sur la carte","Pick on the map"],["Rafraîchir la carte des exits","Refresh the exits map"],["Adresse de la carte (lien My Maps)","Map address (My Maps link)"],["Position initiale de la carte", "Initial map position"], ["Utiliser la vue actuelle", "Use current view"], ["Lat, lon ou lieu", "Lat, lon or place"], ["Topo de paralpinisme", "Paralpinism topo"], ["🗺 Carte Google Exits", "🗺 Google Exits map"], ["Carte Google Exits", "Google Exits map"], ["Ouvrir à part", "Open in a new tab"], ["Carte Google My Maps", "Google My Maps map"], ["IGN Scan 25 (clé IGN requise)", "IGN Scan 25 (IGN key required)"],["IGN satellite","IGN satellite"], ["Calque : zones atteignables", "Layer: reachable zones"], ["Calque : aucun", "Layer: none"], ["Trajectoire : ligne droite", "Route: straight line"], ["Trajectoire : waypoints", "Route: waypoints"], ["Trajectoire", "Route"],    ["🗑 Effacer exit et posé", "🗑 Clear exit and landing"], ["🧭 Trajectoire mini-finesse (10 waypoints max)", "🧭 Min-glide route (10 waypoints max)"], ["🗑 Effacer waypoints", "🗑 Clear waypoints"], ["📡 Ma position", "📡 My position"], ["Lat, lon (45.92, 6.87) ou lieu", "Lat, lon (45.92, 6.87) or place"], ["Finesse mini", "Min glide ratio"], ["Calcul Auto", "Auto calc"], ["Finesse", "Glide ratio"], ["Finesse max", "Max glide ratio"], ["Perte d’altitude à l’exit", "Altitude loss at exit"],["Perte de hauteur Wingsuit (m)","Height loss Wingsuit (m)"], ["Marge de survol", "Clearance margin"], ["Altitude exacte de l’exit (m)", "Exact exit altitude (m)"], ["Moins 1 m", "Minus 1 m"], ["Plus 1 m", "Plus 1 m"], ["Ajustement de l’altitude de l’exit (si champ vide)", "Exit altitude adjustment (if field is empty)"], ["Appuie sur Exit, puis touche la carte pour placer l’exit.", "Tap Exit, then tap the map to place the exit."], ["même avec la finesse mini", "even with the min glide ratio"], ["atteignable avec la finesse", "reachable with the glide ratio"], ["entre finesse et finesse max (clair → foncé)", "between glide ratio and max (light → dark)"], ["hors d’atteinte avec la finesse", "out of reach at the glide ratio"], ["hors d’atteinte avec la finesse max", "out of reach at the max glide ratio"], ["Calque indépendant de la trajectoire : altitude de l’exit − perte d’altitude, face à l’altitude du terrain en chaque point.", "Layer independent of the route: exit altitude − altitude loss, versus the terrain altitude at each point."], ["Aide à la préparation uniquement. Le relief n’est pas contrôlé sur les 100 premiers mètres (imprécision du MNT). Altitudes ~30 m (AWS Terrarium) pour les zones, RGE ALTI IGN pour le profil. Le vent, la végétation, l’eau et les obstacles ne sont pas pris en compte.", "Planning aid only. Terrain is not checked over the first 100 metres (DEM inaccuracy). ~30 m elevations (AWS Terrarium) for the zones, IGN RGE ALTI for the profile. Wind, vegetation, water and obstacles are not taken into account."], ["Exits par hauteur :", "Exits by height:"], ["inconnue", "unknown"]];
+const TR=[ ["Exits","Exits"],["Exits (Google My Maps)","Exits (Google My Maps)"],["Profil","Profile"],["Mesurer","Measure"],["Espaces protégés","Protected areas"],["Ma position","My position"],["Thème","Theme"],["Sombre","Dark"],["Clair","Light"],["Paramètres", "Settings"], ["Fermer", "Close"],["Carte","Map"],["Unité d’altitude","Altitude unit"],["Mètres","Meters"],["Pieds","Feet"],["Réduire le profil","Collapse the profile"],["Supprimer l’exit","Delete the exit"],["Supprimer le posé","Delete the landing"],["Sentiers","Trails"],["Auto","Auto"],["Manuel","Manual"],["Ligne libre","Free line"],["Effacer les points manuels","Clear manual points"],["Itinéraire manuel : touche la carte pour ajouter des points","Manual route: tap the map to add points"],["Ligne droite","Straight line"],["Voile","Canopy"],["Tracksuit","Tracksuit"],["Monopièce","Onesie"],["Perte de hauteur Tracksuit (m)","Height loss Tracksuit (m)"],["Perte de hauteur Monopièce (m)","Height loss Onesie (m)"],["Raccourci wingsuit sélectionné par défaut","Default selected wingsuit shortcut"],["Finesse mini wingsuit par défaut","Wingsuit min glide ratio default"],["Finesse wingsuit par défaut","Wingsuit glide ratio default"],["Finesse max wingsuit par défaut","Wingsuit max glide ratio default"],["🌿 Espaces protégés","🌿 Protected areas"],["🦅 ZSM Gypaète","🦅 Gypaète ZSM"],["➤ Direction","➤ Heading"],["Direction (°)","Heading (°)"],["Direction de l’exit","Exit heading"],["Effacer la direction","Clear the heading"],["Afficher la catégorie To do","Show the To do category"],["Carte Google perso","Custom Google map"],["Nom du bouton (ex. Spots)","Button name (e.g. Spots)"],["Lien My Maps (facultatif)","My Maps link (optional)"],["Marge de survol (m)","Clearance margin (m)"],["Perte d’altitude (m)","Altitude loss (m)"],["Valeurs par défaut du mode","Default values for mode"],["Perte de hauteur par défaut (m)","Default height loss (m)"],["Parapente","Paraglider"],["Accès (Parking → Exit)", "Access (Parking → Exit)"],["Retour (Posé → Parking)", "Return (Landing → Parking)"],["Accès + retour", "Access + return"],["Exporter", "Export"],["📂 Charger un GPX", "📂 Load a GPX"],["Retirer les GPX chargés", "Remove loaded GPX"],["Itinéraire", "Route"],["Plan de saut", "Jump Plan"],["Accès", "Access"],["🅿 Parking", "🅿 Parking"],["Effacer le parking", "Clear the parking"],["Exporter GPX", "Export GPX"],["⬇ Exporter GPX", "⬇ Export GPX"],["Parking → Exit", "Parking → Exit"],["Posé → Parking", "Landing → Parking"],["Posé","Landing"],["Itinéraires à pied calculés sur le réseau de chemins (IGN, sinon OpenStreetMap). Les dénivelés viennent du modèle d’altitude ; le temps est estimé (5 km/h + 1 h par 600 m de montée). Vérifie toujours l’itinéraire sur le terrain.", "Walking routes computed on the path network (IGN, otherwise OpenStreetMap). Elevation gain comes from the elevation model; time is estimated (5 km/h + 1 h per 600 m of ascent). Always check the route on the ground."],["Avertissement","Warning"],["Légende des zones","Zones legend"],["Légende des exits","Exits legend"],["https://… (adresse(s) des fichiers ZSM, une par ligne)","https://… (address(es) of the ZSM files, one per line)"],["Espaces protégés (parcs, réserves…)","Protected areas (parks, reserves…)"],["Mettre à jour maintenant","Update now"],["ZSM Gypaète","Gypaète ZSM"],["Importer GPX/KML","Import GPX/KML"],["Zones de sensibilité majeure : télécharge les fichiers (cœurs et tampons) sur le","Major sensitivity zones: download the files (cores and buffers) from the"],["site du STAC","STAC website"],["puis importe-les ici. À refaire à chaque mise à jour.","then import them here. Repeat at each update."], ["Effacer exit et posé", "Clear exit and landing"], ["Finesse mini par défaut", "Default min glide ratio"], ["Finesse par défaut", "Default glide ratio"], ["Enregistrée sur cet appareil ; le curseur repart de cette valeur à l’ouverture.", "Saved on this device; the slider starts from this value on launch."], ["Finesse max par défaut", "Default max glide ratio"], ["Marge de survol par défaut (m)", "Default clearance margin (m)"], ["Perte de hauteur Static-line (m)", "Height loss Static-line (m)"], ["Perte de hauteur À la main (m)", "Height loss Hand Held (m)"],["À la main","Hand Held"], ["Perte de hauteur Rangé (m)", "Height loss Stowed (m)"],["Rangé","Stowed"],["Slick GH","Slick SU"],["Perte de hauteur Slick GH (m)","Height loss Slick SU (m)"], ["Rayon de calcul (km)", "Calculation radius (km)"], ["Clé Scan 25 IGN", "IGN Scan 25 key"], ["Importer KML/KMZ", "Import KML/KMZ"], ["Effacer", "Clear"], ["Dans My Maps : menu ⋮ de la carte → Exporter en KML/KMZ, puis importe le fichier ici.", "In My Maps: map ⋮ menu → Export to KML/KMZ, then import the file here."], ["Afficher au démarrage","Show at startup"],["Raccourci sélectionné par défaut","Shortcut selected by default"],["Rafraîchir la carte perso","Refresh the custom map"],["Choisir sur la carte","Pick on the map"],["Rafraîchir la carte des exits","Refresh the exits map"],["Adresse de la carte (lien My Maps)","Map address (My Maps link)"],["Position initiale de la carte", "Initial map position"], ["Utiliser la vue actuelle", "Use current view"], ["Lat, lon ou lieu", "Lat, lon or place"], ["Topo de paralpinisme", "Paralpinism topo"], ["🗺 Carte Google Exits", "🗺 Google Exits map"], ["Carte Google Exits", "Google Exits map"], ["Ouvrir à part", "Open in a new tab"], ["Carte Google My Maps", "Google My Maps map"], ["IGN Scan 25 (clé IGN requise)", "IGN Scan 25 (IGN key required)"],["IGN satellite","IGN satellite"], ["Calque : zones atteignables", "Layer: reachable zones"], ["Calque : aucun", "Layer: none"], ["Trajectoire : ligne droite", "Route: straight line"], ["Trajectoire : waypoints", "Route: waypoints"], ["Trajectoire", "Route"],    ["🗑 Effacer exit et posé", "🗑 Clear exit and landing"], ["🧭 Trajectoire mini-finesse (10 waypoints max)", "🧭 Min-glide route (10 waypoints max)"], ["🗑 Effacer waypoints", "🗑 Clear waypoints"], ["📡 Ma position", "📡 My position"], ["Lat, lon (45.92, 6.87) ou lieu", "Lat, lon (45.92, 6.87) or place"], ["Finesse mini", "Min glide ratio"], ["Calcul Auto", "Auto calc"], ["Finesse", "Glide ratio"], ["Finesse max", "Max glide ratio"], ["Perte d’altitude à l’exit", "Altitude loss at exit"],["Perte de hauteur Wingsuit (m)","Height loss Wingsuit (m)"], ["Marge de survol", "Clearance margin"], ["Altitude exacte de l’exit (m)", "Exact exit altitude (m)"], ["Moins 1 m", "Minus 1 m"], ["Plus 1 m", "Plus 1 m"], ["Ajustement de l’altitude de l’exit (si champ vide)", "Exit altitude adjustment (if field is empty)"], ["Appuie sur Exit, puis touche la carte pour placer l’exit.", "Tap Exit, then tap the map to place the exit."], ["même avec la finesse mini", "even with the min glide ratio"], ["atteignable avec la finesse", "reachable with the glide ratio"], ["entre finesse et finesse max (clair → foncé)", "between glide ratio and max (light → dark)"], ["hors d’atteinte avec la finesse", "out of reach at the glide ratio"], ["hors d’atteinte avec la finesse max", "out of reach at the max glide ratio"], ["Calque indépendant de la trajectoire : altitude de l’exit − perte d’altitude, face à l’altitude du terrain en chaque point.", "Layer independent of the route: exit altitude − altitude loss, versus the terrain altitude at each point."], ["Aide à la préparation uniquement. Le relief n’est pas contrôlé sur les 100 premiers mètres (imprécision du MNT). Altitudes ~30 m (AWS Terrarium) pour les zones, RGE ALTI IGN pour le profil. Le vent, la végétation, l’eau et les obstacles ne sont pas pris en compte.", "Planning aid only. Terrain is not checked over the first 100 metres (DEM inaccuracy). ~30 m elevations (AWS Terrarium) for the zones, IGN RGE ALTI for the profile. Wind, vegetation, water and obstacles are not taken into account."], ["Exits par hauteur :", "Exits by height:"], ["inconnue", "unknown"]];
 const trNodes=[],trAttrs=[];
 function say(id,fr,en){MSG[id]=[fr,en];$(id).textContent=LT(fr,en)}
 const hav=(a,b)=>{const r=PI/180,dl=(b[0]-a[0])*r,dp=(b[1]-a[1])*r,s=Math.sin(dp/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dl/2)**2;return 12742000*Math.asin(Math.sqrt(s))};
@@ -464,8 +542,10 @@ map.on('error',e=>{
  say('st','Les fonds de carte ne se chargent pas : ouvre ce fichier dans Chrome ou Safari (pas dans l’aperçu de l’appli) et vérifie ta connexion.','Basemaps are not loading: open this file in Chrome or Safari (not in an in-app preview) and check your connection.');console.error(e.error||e)});
 $('bl').onchange=e=>{const on=BG[e.target.value]||[];BL.forEach(id=>map.setLayoutProperty(id,'visibility',on.includes(id)?'visible':'none'))};
 
-const mk=(c)=>new maplibregl.Marker({color:c,draggable:true});
-const mJ=mk('#c2410c'),mT=mk('#1d4ed8');
+const mk=(c)=>{const el=document.createElement('div');el.className='slp';
+ el.innerHTML='<svg viewBox="0 0 18 34" width="21" height="41" aria-hidden="true"><path d="M9 33 C9 33 1.600 20.500 1.600 10.600 A7.400 7.400 0 1 1 16.400 10.600 C16.400 20.500 9 33 9 33Z" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="9" cy="10.600" r="2.600" fill="#fff"/></svg>';
+ return new maplibregl.Marker({element:el,anchor:'bottom',draggable:true})};
+const mJ=mk('#94583a'),mT=mk('#8795a3');
 function setMode(m){state.mode=m;$('md').classList.toggle('on',m=='d');$('mj').classList.toggle('on',m=='j');$('mt').classList.toggle('on',m=='t');$('amj').classList.toggle('on',m=='j');$('amt').classList.toggle('on',m=='t');if(m&&m!='w'&&m!='d'){if(typeof setApMode=='function')setApMode(false);if(typeof mwSetMode=='function')mwSetMode(false)}$('mw').classList.toggle('on',m=='w');
  map.getCanvas().style.cursor=m?'crosshair':'';
  if(m=='d'){say('st','Direction de l’exit : touche la carte dans la direction voulue (ou fais glisser la flèche).','Exit heading: tap the map in the desired direction (or drag the arrow).');return}
@@ -727,7 +807,7 @@ function draw(){
 
 /* ---- Waypoints manuels ---- */
 function addWp(p,nb){state.wps.push(p);$('pv').value='man';setNav('n',true);
- const el=document.createElement('div');el.style.cssText='width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #1c2b2d;color:#1c2b2d;font:bold 10px/14px system-ui;text-align:center';el.textContent=state.wps.length;
+ const el=document.createElement('div');el.className='wpm';el.style.cssText='width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #1c2b2d;color:#1c2b2d;font:bold 10px/14px system-ui;text-align:center';el.textContent=state.wps.length;
  const m=new maplibregl.Marker({element:el,draggable:true}).setLngLat(p).addTo(map);
  m.on('dragend',()=>{const l=m.getLngLat();state.wps[state.wm.indexOf(m)]=[l.lng,l.lat];buildMan()});
  el.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopPropagation();wpMenu(state.wm.indexOf(m),ev.clientX,ev.clientY)});
@@ -820,16 +900,30 @@ const SD=[['fmindef','fmin',[1.5,5],.1,12],['fdef','fin',[2,8],.1,12],['fmdef','
 const dk=id=>id+(DM=='p'?'P':''),di=()=>DM=='p'?1:0;
 const mgMax=()=>DM=='p'?1000:100,HI=h=>h=='M'?mgMax():h;
 const lMax=()=>DM=='p'?50:1000;
-function applyDefaults(){$('loss').max=lMax();$('lossn').max=lMax();$('marg').max=mgMax();$('margn').max=mgMax();$('mdef').max=mgMax();SD.forEach(([id,sl,df,lo,hi0])=>{const hi=HI(hi0);const x=parseFloat(LS.get(dk(id))),v=isFinite(x)?clamp(x,lo,hi):df[di()];$(id).value=v;$(sl).value=v})}
-SD.forEach(([id,sl,df,lo,hi0])=>{$(id).onchange=()=>{const hi=HI(hi0),x=parseFloat($(id).value),v=clamp(isFinite(x)?x:df[di()],lo,hi);$(id).value=v;LS.set(dk(id),v);$(sl).value=v;upd()}});
+let WSP=LS.get('fwing')=='1',WSM=WSP,fStore={c:null,w:null};
+const WD=[['fmindefW','fmin',2],['fdefW','fin',2.5],['fmdefW','fmax',3]],FK=['fmin','fin','fmax'];
+const wdv=(id,df)=>{const x=parseFloat(LS.get(id));return isFinite(x)?clamp(x,.1,12):df};
+function syncWs(){document.body.classList.toggle('wsm',WSM&&DM!='p');$('wsw').dataset.d=WSM?'x':'c';$('wsw').setAttribute('aria-checked',WSM);wsVis();$('sWs').hidden=DM=='p';document.querySelectorAll('.lb').forEach(b=>b.hidden=b.dataset.m!=(WSM?'w':'c'))}
+function wsVis(){const w=$('wsw');if(!w)return;let h=DM=='p';try{h=h||AM||sOpen}catch(e){}w.hidden=h}
+function setWS(on){if(DM=='p')on=false;if(on==WSM)return;WSP=on;
+ fStore[WSM?'w':'c']=FK.map(k=>$(k).value);WSM=on;
+ const def=on?WD.map(([id,,df])=>wdv(id,df)):SD.slice(0,3).map(([id,,df,lo,hi])=>{const x=parseFloat(LS.get(dk(id)));return isFinite(x)?clamp(x,lo,hi):df[di()]}),st=fStore[on?'w':'c'];
+ FK.forEach((k,i)=>$(k).value=st?st[i]:def[i]);$('loss').value=LV[on?lDefW():lDef()];LS.set('fwing',on?'1':'0');syncWs();upd()}
+function applyDefaults(){$('loss').max=lMax();$('lossn').max=lMax();$('marg').max=mgMax();$('margn').max=mgMax();$('mdef').max=mgMax();SD.forEach(([id,sl,df,lo,hi0])=>{const hi=HI(hi0);const x=parseFloat(LS.get(dk(id))),v=isFinite(x)?clamp(x,lo,hi):df[di()];$(id).value=v;$(sl).value=v});
+ WSM=DM!='p'&&WSP;fStore={c:null,w:null};if(WSM)WD.forEach(([id,sl,df])=>{$(sl).value=wdv(id,df)});syncWs()}
+SD.forEach(([id,sl,df,lo,hi0])=>{$(id).onchange=()=>{const hi=HI(hi0),x=parseFloat($(id).value),v=clamp(isFinite(x)?x:df[di()],lo,hi);$(id).value=v;LS.set(dk(id),v);if(!(WSM&&id!='mdef'))$(sl).value=v;upd()}});
+WD.forEach(([id,sl,df])=>{$(id).value=wdv(id,df);$(id).onchange=()=>{const x=parseFloat($(id).value),v=clamp(isFinite(x)?Math.round(x*10)/10:df,.1,12);$(id).value=v;LS.set(id,v);if(WSM){$(sl).value=v;upd()}}});
+$('wsw').onclick=()=>setWS(!WSM);$('wsw').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();setWS(!WSM)}};
 applyDefaults();
-const LD={sl:25,hh:40,st:60,ws:80,sg:150},LV={};
+const LD={sl:25,hh:40,st:60,ws:80,sg:150,p2:80,mo:80},LV={};
 for(const k in LD){const v=parseFloat(LS.get('loss_'+k));LV[k]=isFinite(v)?clamp(v,0,1000):LD[k];$('l'+k).value=LV[k];
  $('l'+k).onchange=()=>{const x=clamp(Math.round(parseFloat($('l'+k).value)||0),0,1000);LV[k]=x;$('l'+k).value=x;LS.set('loss_'+k,x);hl()}}
 document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>{$('loss').value=LV[b.dataset.k];upd()});
-const lDef=()=>{const k=LS.get('loss_def');return ['sl','hh','st','ws','sg'].includes(k)?k:'hh'};
+const lDef=()=>{const k=LS.get('loss_def');return ['sl','hh','st','sg'].includes(k)?k:'hh'};
+const lDefW=()=>{const k=LS.get('loss_defW');return ['p2','mo','ws'].includes(k)?k:'ws'};
+$('ldefW').value=lDefW();$('ldefW').onchange=()=>LS.set('loss_defW',$('ldefW').value);
 $('ldef').value=lDef();$('ldef').onchange=()=>{LS.set('loss_def',$('ldef').value)};
-$('loss').value=LV[lDef()];
+$('loss').value=LV[WSM?lDefW():lDef()];
 const lpv=parseFloat(LS.get('loss_p'));LV.p=isFinite(lpv)?clamp(lpv,0,50):0;$('lp').value=LV.p;
 $('lp').onchange=()=>{const x=clamp(Math.round(parseFloat($('lp').value)||0),0,50);LV.p=x;$('lp').value=x;LS.set('loss_p',x);if(DM=='p'){$('loss').value=x;upd()}};
 $('ipos').value=IP.c[1].toFixed(5)+', '+IP.c[0].toFixed(5);
@@ -845,6 +939,21 @@ function ipPickSet(on){ipPick=on;$('ippick').classList.toggle('on',on);
  if(on&&typeof setMode=='function')setMode(null);map.getCanvas().style.cursor=on?'crosshair':'';
  if(on){say('ipm',' Clique sur la carte pour définir la position initiale (Échap pour annuler).',' Click on the map to set the initial position (Esc to cancel).')}}
 $('ippick').onclick=()=>ipPickSet(!ipPick);
+/* survol des points d'exits : auréole blanche + curseur main */
+{let hovOn=false;const E={type:'FeatureCollection',features:[]};
+ const ensure=()=>{if(map.getSource('hov'))return;map.addSource('hov',{type:'geojson',data:E});
+  map.addLayer({id:'hov',type:'circle',source:'hov',paint:{'circle-radius':17,'circle-color':'#ffffff','circle-opacity':.4,'circle-stroke-color':'#ffffff','circle-stroke-width':3,'circle-stroke-opacity':.95,'circle-blur':.15}})};
+ const clr=()=>{if(!hovOn)return;hovOn=false;const sr=map.getSource('hov');if(sr)sr.setData(E);map.getCanvas().style.cursor=''};
+ map.on('mousemove',e=>{
+  if(state.mode||rulOn||ipPick||(typeof mwMode!='undefined'&&mwMode)){clr();return}
+  const ls=['gmp','g2pt'].filter(l=>map.getLayer(l));if(!ls.length){clr();return}
+  const f=map.queryRenderedFeatures(e.point,{layers:ls})[0];
+  if(!f||f.geometry.type!='Point'){clr();return}
+  ensure();if(map.getLayer('gmp'))map.moveLayer('hov','gmp');
+  const pin=f.layer.id=='gmp',c=f.geometry.coordinates,pt=map.project(c),cc=pin?map.unproject([pt.x,pt.y-15]):map.unproject(pt);
+  map.getSource('hov').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[cc.lng,cc.lat]}}]});
+  hovOn=true;map.getCanvas().style.cursor='pointer'});
+ map.on('mouseout',clr);map.on('movestart',clr)}
 addEventListener('keydown',e=>{if(e.key=='Escape'&&ipPick){ipPickSet(false);say('ipm',' Sélection annulée.',' Selection cancelled.')}});
 map.on('click',e=>{if(!ipPick)return;ipPickSet(false);saveIP([e.lngLat.lng,e.lngLat.lat],Math.round(map.getZoom()*10)/10,' Position initiale enregistrée (point choisi sur la carte).',' Initial position saved (point picked on the map).')});
 $('ipview').onclick=()=>{const c=map.getCenter();saveIP([c.lng,c.lat],Math.round(map.getZoom()*10)/10,' Vue actuelle enregistrée comme position initiale.',' Current view saved as initial position.')};
@@ -1371,7 +1480,7 @@ function setApp(m){
  else{mP.remove();setApMode(false);mwSetMode(false);mwRender();accVis();if(state.lay)showLayer();map.getCanvas().style.cursor='';updH()}panelView()}
 
 let pOpen=true,sOpen=false;
-function panelView(){$('pj').hidden=AM||sOpen;$('pacc').hidden=!AM||sOpen;$('set').hidden=!sOpen;$('h1j').hidden=AM||sOpen;$('h1a').hidden=!AM||sOpen;$('h1s').hidden=!sOpen}
+function panelView(){$('pj').hidden=AM||sOpen;$('pacc').hidden=!AM||sOpen;$('set').hidden=!sOpen;$('h1j').hidden=AM||sOpen;$('h1a').hidden=!AM||sOpen;$('h1s').hidden=!sOpen;wsVis()}
 function showSet(on){sOpen=on;if(on)pOpen=true;tabsRender()}
 function mapPad(){map.setPadding({top:0,bottom:0,left:0,right:(innerWidth>=800&&!document.body.classList.contains('pc'))?380:0})}
 mapPad();addEventListener('resize',mapPad);new MutationObserver(mapPad).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -1394,13 +1503,15 @@ document.querySelectorAll('#msw button[data-m]').forEach(b=>b.onclick=()=>{const
 /* ---- Point mobile sur la trajectoire ---- */
 state.curF=0.5;
 const curEl=document.createElement('div');curEl.className='cur';
-const mC=new maplibregl.Marker({element:curEl,draggable:true});let mCon=false,mCdrag=false,drT=0;
+const mC=new maplibregl.Marker({element:curEl,draggable:true,rotationAlignment:'map',pitchAlignment:'map'});let mCon=false,mCdrag=false,drT=0;
 function interpP(P,d){const D=P.d;let i=1;while(i<D.length-1&&D[i]<d)i++;const u=(D[i]-D[i-1])||1,t=clamp((d-D[i-1])/u,0,1);
  return{lon:P.lon[i-1]+(P.lon[i]-P.lon[i-1])*t,lat:P.lat[i-1]+(P.lat[i]-P.lat[i-1])*t,z:P.z[i-1]+(P.z[i]-P.z[i-1])*t}}
+function bearP(P,d){const D=P.d;let i=1;while(i<D.length-1&&D[i]<d)i++;
+ const k=Math.cos(P.lat[i]*PI/180),dx=(P.lon[i]-P.lon[i-1])*k,dy=P.lat[i]-P.lat[i-1];return dx||dy?Math.atan2(dx,dy)*180/PI:0}
 function curMk(P){
  if(!P||!P.lon){if(mCon){mC.remove();mCon=false}return}
  const L=P.d[P.d.length-1];
- if(!mCdrag){const q=interpP(P,clamp(state.curF,0,1)*L);mC.setLngLat([q.lon,q.lat])}
+ if(!mCdrag){const dd=clamp(state.curF,0,1)*L,q=interpP(P,dd);mC.setLngLat([q.lon,q.lat]);mC.setRotation(bearP(P,dd))}
  if(!mCon){mC.addTo(map);mCon=true}}
 mC.on('dragstart',()=>{mCdrag=true});
 mC.on('drag',()=>{const P=curP();if(!P||!P.lon)return;
@@ -1409,7 +1520,7 @@ mC.on('drag',()=>{const P=curP();if(!P||!P.lon)return;
   const ax=(P.lon[i-1]-l.lng)*k*111320,ay=(P.lat[i-1]-l.lat)*110540,bx=(P.lon[i]-l.lng)*k*111320,by=(P.lat[i]-l.lat)*110540,
    dx=bx-ax,dy=by-ay,q=dx*dx+dy*dy||1,t=clamp(-(ax*dx+ay*dy)/q,0,1),dist=Math.hypot(ax+t*dx,ay+t*dy);
   if(dist<best){best=dist;bd=P.d[i-1]+t*(P.d[i]-P.d[i-1])}}
- const L=P.d[P.d.length-1];state.curF=bd/L;const q=interpP(P,bd);mC.setLngLat([q.lon,q.lat]);
+ const L=P.d[P.d.length-1];state.curF=bd/L;const q=interpP(P,bd);mC.setLngLat([q.lon,q.lat]);mC.setRotation(bearP(P,bd));
  if(!drT)drT=requestAnimationFrame(()=>{drT=0;draw()})});
 mC.on('dragend',()=>{mCdrag=false;draw()});
 
@@ -1585,12 +1696,12 @@ $('inf').onclick=()=>{$('infx').hidden=!$('infx').hidden;$('inf').classList.togg
 
 function setDM(d,init){
  if(d==DM&&!init)return;
- DM=d;LS.set('dmode',d);if(!init&&typeof gSwitch=='function'){gSwitch();g2Switch()}
- ['dsw','dsw2'].forEach(i=>{$(i).dataset.d=d;$(i).setAttribute('aria-checked',d=='p')});
+ DM=d;LS.set('dmode',d);document.body.classList.toggle('pgm',d=='p');if(!init&&typeof gSwitch=='function'){gSwitch();g2Switch()}
+ ['dsw'].forEach(i=>{$(i).dataset.d=d;$(i).setAttribute('aria-checked',d=='p')});
  $('lbrow').hidden=d=='p';$('sLb').hidden=d=='p';$('sLp').hidden=d!='p';
- applyDefaults();$('loss').value=d=='p'?LV.p:LV[lDef()];
+ applyDefaults();$('loss').value=d=='p'?LV.p:LV[WSM?lDefW():lDef()];
  applyLang();if(!init)upd();else{hl();for(const k in U)$('v_'+k).textContent=U[k]?AL(+$(k).value):$(k).value}}
-['dsw','dsw2'].forEach(i=>{$(i).onclick=()=>setDM(DM=='p'?'b':'p');$(i).onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();setDM(DM=='p'?'b':'p')}}});
+['dsw'].forEach(i=>{$(i).onclick=()=>setDM(DM=='p'?'b':'p');$(i).onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();setDM(DM=='p'?'b':'p')}}});
 if(LS.get('dmode')=='p')setDM('p',true);
 
 /* ---- Page de configuration de la carte ---- */
@@ -1599,7 +1710,7 @@ let blTh=false;
 function blThumbs(){if(blTh)return;blTh=true;
  const BS={ortho:()=>wmts('ORTHOIMAGERY.ORTHOPHOTOS'),scan25:()=>scanUrl(scanKey()),topo:()=>'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',gsat:()=>'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'};
  document.querySelectorAll('#bls .bo').forEach(b=>{const f=BS[b.dataset.v];if(!f)return;const u=f().replace('{z}',13).replace('{x}',4252).replace('{y}',2917);
-  b.style.background='linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 58%),url("'+u+'") center/cover #2d393e'})}
+  b.style.setProperty('background','linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 58%),url("'+u+'") center/cover #2d393e','important')})}
 $('mbtn').onclick=()=>{blSync();blThumbs();$('mcfg').hidden=!$('mcfg').hidden;$('mbtn').classList.toggle('on',!$('mcfg').hidden);$('lcfg').hidden=true;$('lbtn').classList.remove('on')};
 $('lbtn').onclick=()=>{$('lcfg').hidden=!$('lcfg').hidden;$('lbtn').classList.toggle('on',!$('lcfg').hidden);$('mcfg').hidden=true;$('mbtn').classList.remove('on')};
 
@@ -1633,10 +1744,15 @@ function applyLang(){
  trAttrs.forEach(o=>o.el.setAttribute(o.a,pz(LANG=='en'?o.en:o.fr)));
  for(const id in MSG)$(id).textContent=LT(MSG[id][0],MSG[id][1]);
  altPh();unitLabels();if(typeof g2Btn=='function')try{g2Btn();g2Title()}catch(e){}document.documentElement.lang=LANG;
- $('lang').dataset.l=LANG}
+ $('lang').dataset.l=LANG;lsUI()}
 function setLang(l){LANG=l=='en'?'en':'fr';try{localStorage.setItem('lang',LANG)}catch(e){}
  applyLang();draw();hl();if(typeof aRes!='undefined'){accRender();mwRender()}}
 $('lang').onclick=()=>setLang(LANG=='fr'?'en':'fr');
+function lsUI(){let n=0;const fl=l=>{const e=document.querySelector('#lang .lf.'+l);n++;return e?e.outerHTML.replace(/ukc(\d)/g,'ukc$1_'+n):''};
+ $('lsb').querySelector('.lsf').innerHTML=fl(LANG);document.querySelectorAll('#lsm button').forEach(b=>{b.querySelector('.lsf').innerHTML=fl(b.dataset.l);b.classList.toggle('on',b.dataset.l==LANG)})}
+$('lsb').onclick=e=>{e.stopPropagation();$('lsm').hidden=!$('lsm').hidden};
+document.querySelectorAll('#lsm button').forEach(b=>b.onclick=()=>{$('lsm').hidden=true;setLang(b.dataset.l)});
+addEventListener('click',()=>{$('lsm').hidden=true});addEventListener('keydown',e=>{if(e.key=='Escape')$('lsm').hidden=true});lsUI();
 $('thm').value=DK()?'dk':'lt';
 applyLang();
 if(LS.get('app')=='a')setApp('a');
