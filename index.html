@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2a2f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{if(localStorage.getItem('th')!='lt')document.documentElement.classList.add('dk')}catch(e){document.documentElement.classList.add('dk')}</script>
 <title>Base Planner – prototype</title>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -9,8 +9,9 @@
 :root{--ink:#0b1517;--mut:#364b4d;--line:#d5dcd8;--bg:#f3f5f1;--acc:#c2410c}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-#map{position:absolute;inset:0 0 340px 0}
-#panel{position:absolute;left:0;right:0;bottom:0;height:340px;overflow:auto;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
+:root{--ph:340px}
+#map{position:absolute;inset:0 0 var(--ph) 0}
+#panel{position:absolute;left:0;right:0;bottom:0;height:var(--ph);overflow:auto;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
 @media(min-width:800px){#map{inset:0 380px 0 0}#panel{left:auto;top:0;width:380px;height:auto;border-top:0;border-left:1px solid var(--line)}}
 #gear{position:absolute;top:10px;right:10px;z-index:6;flex:none;width:40px;height:40px;padding:0;font-size:22px;line-height:1;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 #cm{position:fixed;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);padding:8px 10px;font-size:13px;min-width:230px;max-width:calc(100vw - 16px)}
@@ -21,17 +22,17 @@ body{margin:0;font:14px/1.4 system-ui,sans-serif;color:var(--ink);background:var
 .lf{display:block;width:24px;height:16px;border:1px solid #6b7b7b;border-radius:3px;overflow:hidden;opacity:.9}
 #lang[data-l=fr] .lf.fr,#lang[data-l=en] .lf.en{opacity:1;box-shadow:0 0 0 2px var(--ink)}
 #lang:not([data-l=x]) .lf{filter:saturate(1.15)}
-#set{position:absolute;top:58px;right:10px;z-index:6;width:min(330px,calc(100vw - 20px));max-height:calc(100% - 340px - 70px);overflow:auto;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#set{position:absolute;top:58px;right:10px;z-index:6;width:min(330px,calc(100vw - 20px));max-height:calc(100% - var(--ph) - 70px);overflow:auto;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #set[hidden],#ov[hidden],#gm[hidden]{display:none}
-#gm{position:absolute;inset:0 0 340px 0;z-index:7;background:#fff;display:flex;flex-direction:column}
+#gm{position:absolute;inset:0 0 var(--ph) 0;z-index:7;background:#fff;display:flex;flex-direction:column}
 @media(min-width:800px){#gm{inset:0 380px 0 0}}
 .gmh{display:flex;gap:10px;align-items:center;padding:6px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
 .gmh b{flex:1}.gmh button{flex:none;padding:2px 9px}.gmh a{color:var(--ink);font-size:13px}
 #gmf{flex:1;border:0;width:100%}
-.maplibregl-ctrl-bottom-left{left:84px;bottom:calc(340px + 16px)}
+.maplibregl-ctrl-bottom-left{left:84px;bottom:calc(var(--ph) + 16px)}
 @media(min-width:800px){.maplibregl-ctrl-bottom-left{bottom:0}}
-#rulw{position:absolute;right:10px;bottom:calc(340px + 26px);z-index:6;display:flex;align-items:center;gap:6px}#rulw button{flex:none;width:auto;padding:4px 10px;font-size:18px;line-height:1.2;box-shadow:0 1px 4px rgba(0,0,0,.35)}#rulw #rulo{display:flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:2px 6px;box-shadow:0 1px 4px rgba(0,0,0,.35)}#rulw #rulo[hidden]{display:none}#rulw #rulo button{font-size:14px;padding:3px 8px;box-shadow:none}#rult{font-size:14px;white-space:nowrap}
-#blw{position:absolute;left:10px;bottom:calc(340px + 26px);z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100vw - 20px)}
+#rulw{position:absolute;right:10px;bottom:calc(var(--ph) + 26px);z-index:6;display:flex;align-items:center;gap:6px}#rulw button{flex:none;width:auto;padding:4px 10px;font-size:18px;line-height:1.2;box-shadow:0 1px 4px rgba(0,0,0,.35)}#rulw #rulo{display:flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:2px 6px;box-shadow:0 1px 4px rgba(0,0,0,.35)}#rulw #rulo[hidden]{display:none}#rulw #rulo button{font-size:14px;padding:3px 8px;box-shadow:none}#rult{font-size:14px;white-space:nowrap}
+#blw{position:absolute;left:10px;bottom:calc(var(--ph) + 26px);z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100vw - 20px)}
 #topo{display:block;flex:none;width:36px;height:36px;padding:2px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 #topo img{display:block;width:100%;height:100%;object-fit:contain}
 #blw>button{flex:none;padding:4px 10px;font-size:22px;line-height:1.2;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -39,7 +40,7 @@ body{margin:0;font:14px/1.4 system-ui,sans-serif;color:var(--ink);background:var
 #mcfg button,#lcfg button{width:100%;text-align:left;padding:8px 10px}
 #mcfg select,#lcfg select{width:100%;max-width:none;box-shadow:none}
 #blw select{flex:none;padding:8px 10px}
-#ov{position:absolute;right:10px;bottom:calc(340px + 26px);z-index:5;width:min(520px,calc(100vw - 20px));padding:6px 6px 4px;background:rgba(255,255,255,.93);border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+#ov{position:absolute;right:10px;bottom:calc(var(--ph) + 26px);z-index:5;width:min(520px,calc(100vw - 20px));padding:6px 6px 4px;background:rgba(255,255,255,.93);border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.4)}
 @media(min-width:800px){#rulw{right:390px;bottom:10px}#ov{right:390px;bottom:10px}#blw{bottom:10px}#set{right:390px;max-height:calc(100% - 70px)}}
 h1{font-size:16px;margin:0 0 8px}
 .row{display:flex;gap:6px;margin-bottom:8px}
@@ -190,7 +191,7 @@ html.dk .maplibregl-ctrl-top-left .maplibregl-ctrl-group button+button{border-to
 #msw button.on{background:var(--bg);color:var(--ink);font-weight:800;box-shadow:-2px 1px 5px rgba(0,0,0,.3)}
 html.dk #msw button{background:#2d393e}html.dk #msw button.on{background:var(--bg);color:var(--ink)}
 @media(min-width:800px){#msw{left:auto;right:380px}#set{right:428px}}
-@media(max-width:799px){#msw{top:auto;bottom:340px;right:10px;flex-direction:row}#msw button,#msw button.on{writing-mode:horizontal-tb;padding:6px 14px;border-radius:9px 9px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -1px 4px rgba(0,0,0,.25)}}
+@media(max-width:799px){#msw{top:auto;bottom:var(--ph);right:10px;flex-direction:row}#msw button,#msw button.on{writing-mode:horizontal-tb;padding:6px 14px;border-radius:9px 9px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -1px 4px rgba(0,0,0,.25)}}
 #sbar{position:absolute;top:10px;left:calc((100vw - 380px)/2);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:4px;width:min(380px,calc(100vw - 380px - 250px));padding:3px;border-radius:22px;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 1px 5px rgba(0,0,0,.3)}
 #sbar input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:6px 8px;font:inherit;font-size:13px;outline:0}
 #sbar button{flex:0 0 auto;border-radius:18px;padding:5px 12px;font-size:13px}#sbar #gps{width:32px;height:30px;padding:0;display:flex;align-items:center;justify-content:center}
@@ -214,7 +215,7 @@ body.pc #msw button{border-right:2px solid color-mix(in srgb,var(--ink) 88%,tran
 #sbar #gps::after{content:"";position:absolute;right:-6px;top:6px;bottom:6px;width:1px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
 #sbar{border-width:1px!important}
 @media(min-width:800px){#msw{top:0}}
-#lcfg[hidden],#mcfg[hidden]{display:none}#lbtn .ti{margin:0 auto}
+#lcfg[hidden],#mcfg[hidden],#bwin[hidden]{display:none!important}#lbtn .ti{margin:0 auto}
 #bls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #bls .bo{aspect-ratio:1/1;width:100%;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;padding:7px 8px!important;border-radius:12px;overflow:hidden;color:#fff!important;font-size:12px;line-height:1.2;text-shadow:0 1px 3px #000,0 0 3px #000;border:1px solid rgba(255,255,255,.25)!important;background-color:#2d393e}
 #bls .bo.on{outline:3px solid #fff;outline-offset:-3px}
@@ -249,19 +250,19 @@ body.acc #ptab{display:none!important}
 body.pfh #ov{display:none!important}
 #ovc{display:none!important}
 @media(min-width:800px){#ov{right:420px!important}body.pc #ov{right:44px!important}}
-@media(max-width:799px){#ptab{bottom:340px;right:auto;left:10px}body.pc #ptab{bottom:0}}
+@media(max-width:799px){#ptab{bottom:var(--ph);right:auto;left:10px}body.pc #ptab{bottom:0}}
 /* outil de mesure en onglet */
 #rulw{position:absolute!important;top:60px!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)}
 #msw #rulb{position:fixed!important;bottom:10px;right:380px;left:auto;top:auto;width:26px!important;height:56px!important}
 #ptab{bottom:72px!important}
 body.pc #rulb{right:0!important}
-@media(max-width:799px){#msw #rulb{bottom:340px;right:auto!important;left:96px;width:56px!important;height:26px!important}#ptab{bottom:340px!important}body.pc #msw #rulb,body.pc #ptab{bottom:0!important}}
+@media(max-width:799px){#msw #rulb{bottom:var(--ph);right:auto!important;left:96px;width:56px!important;height:26px!important}#ptab{bottom:var(--ph)!important}body.pc #msw #rulb,body.pc #ptab{bottom:0!important}}
 #rulw{display:flex!important;flex-direction:column;align-items:center;gap:6px;top:auto!important;bottom:10px!important;z-index:8!important}
 #rulg{width:min(460px,90vw);background:#fff;border-radius:8px;padding:6px 8px;box-shadow:0 1px 4px rgba(0,0,0,.35);font-size:12px}#rulg[hidden]{display:none}#rulg .apf{margin-top:4px;height:190px}#rulw[hidden]{display:none!important}#rulg{font-size:13px}
 html.dk #rulg{background:#232e33}
 #rulp{font-size:14px!important}#rulp.on{background:var(--bg)!important}
 @media(min-width:800px){body.hasp:not(.pfh) #rulg{width:340px}}
-@media(max-width:799px){#rulw{bottom:calc(340px + 40px)!important}body.pc #rulw{bottom:40px!important}}
+@media(max-width:799px){#rulw{bottom:calc(var(--ph) + 40px)!important}body.pc #rulw{bottom:40px!important}}
 .ppic{display:block;width:100%;max-height:170px;object-fit:cover;border-radius:6px;margin-top:6px}.pph:empty{display:none}
 /* popups sombres */
 html.dk .maplibregl-popup-content{background:#232e33;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.5)}
@@ -284,7 +285,7 @@ body.acc #panel{display:flex;flex-direction:column}body.acc #panel>*{flex:none}b
 .maplibregl-ctrl-top-left{bottom:0}
 .maplibregl-ctrl-top-left .maplibregl-ctrl-group{position:absolute!important;left:10px;top:50%;margin:0!important;transform:translateY(-50%)}
 .maplibregl-ctrl-top-left .maplibregl-ctrl-attrib{position:absolute!important;left:10px;top:10px;margin:0!important}
-@media(max-width:799px){.maplibregl-ctrl-top-left .maplibregl-ctrl-group{top:calc((100% - 340px)/2)}body.pc .maplibregl-ctrl-top-left .maplibregl-ctrl-group{top:50%}}
+@media(max-width:799px){.maplibregl-ctrl-top-left .maplibregl-ctrl-group{top:calc((100% - var(--ph))/2)}body.pc .maplibregl-ctrl-top-left .maplibregl-ctrl-group{top:50%}}
 /* couleurs ternes dans la zone de travail */
 #panel{filter:saturate(.5)}
 #ov{max-width:calc(100vw - 20px)}
@@ -379,6 +380,47 @@ html body #langsel #lsm button.on{background-color:var(--f2,#d6ddd8)!important;c
 html body #dwrap{border:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
 html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group{border:0!important;border-radius:0!important;box-shadow:0 1px 5px rgba(0,0,0,.35)!important}
 html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group button+button{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
+/* ---- Optimisation smartphone ---- */
+html,body{overscroll-behavior:none}button,select,.tg{touch-action:manipulation}
+#panel{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+@media(max-width:799px){
+ :root{--ph:min(340px,46svh)}
+ html body #sbar{left:46px!important;right:74px;width:auto!important;transform:none!important;top:max(8px,env(safe-area-inset-top))}
+ html body.pc #sbar{width:auto!important}
+ html body #langsel{right:8px;top:max(8px,env(safe-area-inset-top))}
+ html body #dwrap{left:8px;right:auto;top:calc(max(8px,env(safe-area-inset-top)) + 40px)}
+ html body.pc #dwrap{right:auto}
+ .maplibregl-ctrl-top-left{top:max(0px,env(safe-area-inset-top))}
+ html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group{top:calc((100svh - var(--ph))/2)!important}
+ html body.pc .maplibregl-ctrl-top-left .maplibregl-ctrl-group{top:50svh!important}
+ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+ #sbar input{font-size:16px!important}
+ html body #msw button,html body #msw button.on{height:32px!important}
+ html body #msw #rulb{height:32px!important}
+ #ov{width:calc(100vw - 16px)!important;right:8px!important}#ov #pst,#ov #ovr{display:none!important}#ov #pf{height:112px!important}
+ html body #msw button:not(#rulb),html body #msw button.on:not(#rulb){width:64px!important}
+ html body #ptab{left:8px!important;width:64px!important;height:32px!important}
+ html body #msw #rulb{left:78px!important;width:56px!important}
+ html body .maplibregl-ctrl-bottom-left,html body.pc .maplibregl-ctrl-bottom-left{left:62px;bottom:40px}
+ html body.pc .maplibregl-ctrl-bottom-left{bottom:8px}
+ html body.hasp:not(.pfh) .maplibregl-ctrl-top-left .maplibregl-ctrl-group{display:none!important}
+ #panel button{min-height:36px}
+ #panel button.lb{min-height:34px}
+}
+#langsel[hidden]{display:none!important}
+html body #phd #langsel{position:relative;top:auto;right:auto;left:auto;grid-column:2;justify-self:end;z-index:9}
+@media(min-width:800px){html body #dwrap{right:416px}html body.pc #dwrap{right:44px}html body:not(.pc) #sbar{width:min(380px,calc(100vw - 380px - 250px))!important}}
+@media(max-width:799px){html body #sbar{right:8px!important}html body #dwrap{right:auto}}
+html body #phd #langsel{width:auto;height:auto}
+#lsw .tk{background:#6f98b3}#lsw[data-d=x] .tk{background:#c98a4e}
+#phd #lsw{justify-self:end;font-size:10.5px;gap:4px}#phd #lsw .tk{width:32px;height:17px}#phd #lsw .tk i{top:2px;left:2px;width:13px;height:13px}#phd #lsw[data-d=x] .tk i{transform:translateX(15px)}
+html body #langsel #lsw .tk,html body #langsel #lsw .tk i{border-radius:0!important}
+/* fenêtre unique cartes + calques */
+#bwin{display:flex;flex-direction:column;gap:8px;width:min(310px,calc(100vw - 20px));max-height:calc(100svh - 110px);overflow:auto;padding:10px 12px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+html body #bwin #mcfg,html body #bwin #lcfg{width:auto!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+html body #bwin #lcfg{border-top:1px solid var(--line)!important;padding-top:8px!important}
+#bwin #lcx{display:none!important}
+@media(max-width:799px){#bwin{max-height:calc(100svh - var(--ph) - 160px)}}
 </style>
 
 
@@ -416,10 +458,10 @@ html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group button+button{border-
 <div class="ssec"><button id="gpr" style="float:right;width:auto;margin:-4px 0 0;padding:2px 12px;font-size:15px;line-height:1.2" title="Rafraîchir la carte des exits" aria-label="Rafraîchir la carte des exits">↻</button>Exits (Google My Maps)<input id="gmu" placeholder="Adresse de la carte (lien My Maps)" style="width:100%;margin:8px 0 4px;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit"><label style="margin:4px 0"><span>Afficher au démarrage</span><input id="gmS" type="checkbox"></label><div class="row" style="margin:4px 0"><button id="gpi" hidden>Importer KML/KMZ</button><button id="gpc">Effacer</button></div><input id="gpf" type="file" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden><small id="gpm" style="display:block">Colle l’adresse de la carte My Maps ci-dessus : elle se charge automatiquement.</small></div>
 <div class="ssec">Position initiale de la carte<div class="row" style="margin:4px 0"><input id="ipos" placeholder="Lat, lon ou lieu" style="flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit"><button id="ippick" title="Choisir sur la carte" aria-label="Choisir sur la carte"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button><button id="ipset">OK</button></div><button id="ipview" style="width:100%">Utiliser la vue actuelle</button><small id="ipm"></small></div></div>
 <div id="rulw"><div id="rulg" hidden><div id="rulgs"></div><canvas id="rulgc" class="apf"></canvas></div><span id="rulo" hidden><b id="rult">0 m</b><button id="rulp" title="Profil altimétrique">📈</button><button id="rulu">↩</button><button id="rulx">✕</button></span></div>
-<div id="blw"><div id="lcfg" hidden><div style="display:flex;justify-content:space-between;align-items:center"><b>Calques</b><button id="lcx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px;width:auto">✕</button></div><select id="lay"><option value="reach">Calque : zones atteignables</option><option value="none">Calque : aucun</option></select><button id="pa" title="Espaces protégés (parcs, réserves…)"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="lm"><rect width="24" height="24" fill="#fff"/><path d="M8 17.500C11 12.500 14 9.500 18.500 6.500" stroke="#000" stroke-width="1.300" fill="none" stroke-linecap="round"/></mask><path mask="url(#lm)" fill="currentColor" d="M21 3C12 3 5 7.500 5 14.500c0 1.500.4 2.700 1 3.800L3 22l1.500.7 3-3.200c1.100.5 2.400.7 3.800.6C19 19.500 21.500 12 21 3z"/></svg></span><span>Espaces protégés</span></button><button id="zsm" title="ZSM Gypaète"><span class="ei"><svg viewBox="0 0.4 24 14.800" style="width:46px;height:36px" aria-hidden="true"><path fill="currentColor" d="M12 5.200c.7 0 1.100.5 1.200 1.200l.3 1.100 3.200-1.800C19 4.500 21 2.800 23 .800c-.4 2.600-1.500 5-3.300 6.800-1.600 1.500-3.700 2.400-5.400 2.600l.8 1.800 1.500 2.500c-1.400-.1-2.400-.6-3-1.500L12 12l-.6 1.200c-.6.900-1.600 1.400-3 1.500l1.500-2.500.8-1.800C8.000 10 5.900 9.100 4.300 7.600 2.500 5.800 1.400 3.400 1 .8c2 2 4 3.700 6.300 4.900l3.200 1.800.3-1.100c.1-.7.500-1.200 1.200-1.200z"/></svg></span><span>ZSM Gypaète</span></button><button id="gpb"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round"><path d="M2 19.500 9.500 6l3 4.500 2-2.500 7.500 11.500z"/><path d="M9.500 6l1.600 3.600-2.600 2.600M14.500 8l1 4-3.500 2"/></svg></span><span>Exits</span></button><button id="gp2"><span class="ei">🗺</span><span>Ma carte</span></button></div><div id="mcfg" hidden><div style="display:flex;justify-content:space-between;align-items:center"><b>Carte</b><button id="mcx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px;width:auto">✕</button></div><select id="bl" hidden>
+<div id="blw"><div id="bwin" hidden><div id="mcfg"><div style="display:flex;justify-content:space-between;align-items:center"><b>Carte</b><button id="mcx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px;width:auto">✕</button></div><select id="bl" hidden>
 <option value="ortho" selected>IGN satellite</option>
-<option value="scan25">IGN Scan 25 (clé IGN requise)</option><option value="topo">OpenTopoMap</option></select><div id="bls"><button class="bo" data-v="ortho">IGN satellite</button><button class="bo" data-v="scan25">IGN Scan 25 (clé IGN requise)</button><button class="bo" data-v="topo">OpenTopoMap</button></div></div><button id="mbtn" title="Carte" aria-label="Carte">🗺</button><button id="lbtn" title="Calques" aria-label="Calques"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.800 8 12 13 21.200 8z" fill="currentColor" fill-opacity=".25"/><path d="M2.800 12.200 12 17.200l9.200-5"/><path d="M2.800 16.200 12 21.200l9.200-5"/></svg></button></div>
-<div id="langsel"><button id="lsb" aria-label="Langue / Language" title="Langue / Language" aria-haspopup="listbox"><span class="lsf"></span><span class="lsc">▾</span></button><div id="lsm" hidden><button data-l="fr" aria-label="Français"><span class="lsf"></span></button><button data-l="en" aria-label="English"><span class="lsf"></span></button></div></div><div id="dwrap"><div id="dsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="b"><span class="tl" data-s="b">Base</span><span class="tk"><i></i></span><span class="tl" data-s="p">Parapente</span></div></div><button id="lang" data-l="fr" aria-label="Langue / Language" title="Langue / Language"><span class="lf fr"><svg viewBox="0 0 3 2" width="100%" height="100%" preserveAspectRatio="none"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span class="lf en"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="none"><clipPath id="ukc1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukc2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukc1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></span></button>
+<option value="scan25">IGN Scan 25 (clé IGN requise)</option><option value="topo">OpenTopoMap</option></select><div id="bls"><button class="bo" data-v="ortho">IGN satellite</button><button class="bo" data-v="scan25">IGN Scan 25 (clé IGN requise)</button><button class="bo" data-v="topo">OpenTopoMap</button></div></div><div id="lcfg"><div style="display:flex;justify-content:space-between;align-items:center"><b>Calques</b><button id="lcx" aria-label="Fermer" style="flex:0 0 auto;padding:2px 9px;width:auto">✕</button></div><select id="lay"><option value="reach">Calque : zones atteignables</option><option value="none">Calque : aucun</option></select><button id="pa" title="Espaces protégés (parcs, réserves…)"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="lm"><rect width="24" height="24" fill="#fff"/><path d="M8 17.500C11 12.500 14 9.500 18.500 6.500" stroke="#000" stroke-width="1.300" fill="none" stroke-linecap="round"/></mask><path mask="url(#lm)" fill="currentColor" d="M21 3C12 3 5 7.500 5 14.500c0 1.500.4 2.700 1 3.800L3 22l1.500.7 3-3.200c1.100.5 2.400.7 3.800.6C19 19.500 21.500 12 21 3z"/></svg></span><span>Espaces protégés</span></button><button id="zsm" title="ZSM Gypaète"><span class="ei"><svg viewBox="0 0.4 24 14.800" style="width:46px;height:36px" aria-hidden="true"><path fill="currentColor" d="M12 5.200c.7 0 1.100.5 1.200 1.200l.3 1.100 3.200-1.800C19 4.500 21 2.800 23 .800c-.4 2.600-1.500 5-3.300 6.800-1.600 1.500-3.700 2.400-5.400 2.600l.8 1.800 1.500 2.500c-1.400-.1-2.400-.6-3-1.500L12 12l-.6 1.200c-.6.900-1.600 1.400-3 1.500l1.500-2.500.8-1.800C8.000 10 5.900 9.100 4.300 7.600 2.500 5.800 1.400 3.400 1 .8c2 2 4 3.700 6.300 4.900l3.200 1.800.3-1.100c.1-.7.500-1.200 1.200-1.200z"/></svg></span><span>ZSM Gypaète</span></button><button id="gpb"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round"><path d="M2 19.500 9.500 6l3 4.500 2-2.500 7.500 11.500z"/><path d="M9.500 6l1.600 3.600-2.600 2.600M14.500 8l1 4-3.500 2"/></svg></span><span>Exits</span></button><button id="gp2"><span class="ei">🗺</span><span>Ma carte</span></button></div></div><button id="lbtn" title="Calques" aria-label="Calques"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.800 8 12 13 21.200 8z" fill="currentColor" fill-opacity=".25"/><path d="M2.800 12.200 12 17.200l9.200-5"/><path d="M2.800 16.200 12 21.200l9.200-5"/></svg></button></div>
+<div id="dwrap"><div id="dsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="b"><span class="tl" data-s="b">Base</span><span class="tk"><i></i></span><span class="tl" data-s="p">Parapente</span></div></div><button id="lang" data-l="fr" aria-label="Langue / Language" title="Langue / Language"><span class="lf fr"><svg viewBox="0 0 3 2" width="100%" height="100%" preserveAspectRatio="none"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span class="lf en"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="none"><clipPath id="ukc1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukc2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukc1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></span></button>
 <div id="sbar"><button id="gps" style="flex:0 0 auto" title="Ma position" aria-label="Ma position"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M17.2 6.8 14.5 13.5 6.8 17.2 9.5 10.5z" fill="var(--bg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></button>
 <input id="q" placeholder="Lat, lon (45.92, 6.87) ou lieu" aria-label="Recherche de lieu">
 <button id="go">OK</button></div>
@@ -428,7 +470,7 @@ html body .maplibregl-ctrl-top-left .maplibregl-ctrl-group button+button{border-
 <div id="gm" hidden><div class="gmh"><b>Carte Google Exits</b><a href="https://www.google.com/maps/d/viewer?mid=1aQJGOAsejCzPGXnU82ydeQTHWv4" target="_blank" rel="noopener">Ouvrir à part</a><button id="gmx" aria-label="Fermer">✕</button></div><iframe id="gmf" title="Carte Google My Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div id="ov" hidden><div id="ovr" title="Redimensionner le profil (double-clic : taille d’origine)" aria-label="Redimensionner le profil"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M1 11L11 1M1 6L6 1M1 11.500" stroke="currentColor" stroke-width="1.500" fill="none" stroke-linecap="round"/></svg></div><div class="ovh"><select id="pv" aria-label="Trajectoire"><option value="line">Trajectoire : ligne droite</option><option value="man">Trajectoire : waypoints</option></select><button id="ovc" aria-label="Réduire le profil" title="Réduire le profil">▾</button></div><canvas id="pf"></canvas><div id="pst"></div></div>
 <div id="panel">
-<div id="phd" class="row" style="align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div><h1 id="h1j" style="margin:0">Plan de saut</h1><h1 id="h1a" style="margin:0" hidden>Accès</h1><h1 id="h1s" style="margin:0" hidden>Paramètres</h1></div><div style="display:flex;align-items:center;gap:8px"><div id="wsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="c"><span class="tl" data-s="c">Voile</span><span class="tk"><i></i></span><span class="tl" data-s="x">Track</span></div></div></div>
+<div id="phd" class="row" style="align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div><h1 id="h1j" style="margin:0">Plan de saut</h1><h1 id="h1a" style="margin:0" hidden>Accès</h1><h1 id="h1s" style="margin:0" hidden>Paramètres</h1></div><div style="display:flex;align-items:center;gap:8px"><div id="langsel" hidden><div id="lsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="f" title="Langue / Language"><span class="tl" data-s="f">FR</span><span class="tk"><i></i></span><span class="tl" data-s="x">EN</span></div></div><div id="wsw" class="tg" role="switch" aria-checked="false" tabindex="0" data-d="c"><span class="tl" data-s="c">Voile</span><span class="tk"><i></i></span><span class="tl" data-s="x">Track</span></div></div></div>
 <hr class="sep">
 <div id="pj">
 <div class="row"><button id="mj"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19.5 9.5 6l3 4.5 2-2.5 7.5 11.5z"/><path d="M9.5 6l1.6 3.6-2.6 2.6M14.5 8l1 4-3.5 2"/></svg>Exit</button><button id="dj" class="dl" aria-label="Supprimer l’exit" title="Supprimer l’exit">🗑</button><button id="mt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3.5 18h-13z"/><path d="M12 6v2.2M12 11v2.2M12 16v2.2"/></svg>Posé</button><button id="dt" class="dl" aria-label="Supprimer le posé" title="Supprimer le posé">🗑</button><button id="pc" hidden></button></div>
@@ -1480,11 +1522,12 @@ function setApp(m){
  else{mP.remove();setApMode(false);mwSetMode(false);mwRender();accVis();if(state.lay)showLayer();map.getCanvas().style.cursor='';updH()}panelView()}
 
 let pOpen=true,sOpen=false;
-function panelView(){$('pj').hidden=AM||sOpen;$('pacc').hidden=!AM||sOpen;$('set').hidden=!sOpen;$('h1j').hidden=AM||sOpen;$('h1a').hidden=!AM||sOpen;$('h1s').hidden=!sOpen;wsVis()}
+function panelView(){$('pj').hidden=AM||sOpen;$('pacc').hidden=!AM||sOpen;$('set').hidden=!sOpen;$('h1j').hidden=AM||sOpen;$('h1a').hidden=!AM||sOpen;$('h1s').hidden=!sOpen;wsVis();$('langsel').hidden=!sOpen}
 function showSet(on){sOpen=on;if(on)pOpen=true;tabsRender()}
 function mapPad(){map.setPadding({top:0,bottom:0,left:0,right:(innerWidth>=800&&!document.body.classList.contains('pc'))?380:0})}
 mapPad();addEventListener('resize',mapPad);new MutationObserver(mapPad).observe(document.body,{attributes:true,attributeFilter:['class']});
-$('ptab').onclick=()=>{document.body.classList.toggle('pfh');$('ptab').classList.toggle('on',!document.body.classList.contains('pfh'))};
+$('ptab').onclick=()=>{document.body.classList.toggle('pfh');$('ptab').classList.toggle('on',!document.body.classList.contains('pfh'));setTimeout(()=>{try{draw()}catch(e){}},30)};
+if(!matchMedia('(min-width:800px)').matches){document.body.classList.add('pfh');$('ptab').classList.remove('on')}
 /* redimensionnement manuel du profil */
 {const ov=$('ov'),pf=$('pf'),g=$('ovr');
  const apply=(w,h,save)=>{const mw=innerWidth-20;w=Math.max(300,Math.min(w,mw,1000));h=Math.max(120,Math.min(h,innerHeight-160,700));ov.style.width=w+'px';pf.style.height=h+'px';if(save){LS.set('ovw',Math.round(w));LS.set('ovh',Math.round(h))}rulPos();draw()};
@@ -1711,14 +1754,13 @@ function blThumbs(){if(blTh)return;blTh=true;
  const BS={ortho:()=>wmts('ORTHOIMAGERY.ORTHOPHOTOS'),scan25:()=>scanUrl(scanKey()),topo:()=>'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',gsat:()=>'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'};
  document.querySelectorAll('#bls .bo').forEach(b=>{const f=BS[b.dataset.v];if(!f)return;const u=f().replace('{z}',13).replace('{x}',4252).replace('{y}',2917);
   b.style.setProperty('background','linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 58%),url("'+u+'") center/cover #2d393e','important')})}
-$('mbtn').onclick=()=>{blSync();blThumbs();$('mcfg').hidden=!$('mcfg').hidden;$('mbtn').classList.toggle('on',!$('mcfg').hidden);$('lcfg').hidden=true;$('lbtn').classList.remove('on')};
-$('lbtn').onclick=()=>{$('lcfg').hidden=!$('lcfg').hidden;$('lbtn').classList.toggle('on',!$('lcfg').hidden);$('mcfg').hidden=true;$('mbtn').classList.remove('on')};
+$('lbtn').onclick=()=>{blSync();blThumbs();$('bwin').hidden=!$('bwin').hidden;$('lbtn').classList.toggle('on',!$('bwin').hidden)};
 
 function blSync(){document.querySelectorAll('#bls .bo').forEach(b=>b.classList.toggle('on',b.dataset.v==$('bl').value))}
 document.querySelectorAll('#bls .bo').forEach(b=>b.onclick=()=>{$('bl').value=b.dataset.v;$('bl').dispatchEvent(new Event('change'));blSync()});
 $('bl').addEventListener('change',blSync);blSync();
-$('lcx').onclick=()=>{$('lcfg').hidden=true;$('lbtn').classList.remove('on')};
-$('mcx').onclick=()=>{$('mcfg').hidden=true;$('mbtn').classList.remove('on')};
+$('lcx').onclick=()=>{$('bwin').hidden=true;$('lbtn').classList.remove('on')};
+$('mcx').onclick=()=>{$('bwin').hidden=true;$('lbtn').classList.remove('on')};
 /* ---- Langue (FR / EN) ---- */
 (function(){const m=new Map(TR),miss=new Set(m.keys());
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -1748,11 +1790,8 @@ function applyLang(){
 function setLang(l){LANG=l=='en'?'en':'fr';try{localStorage.setItem('lang',LANG)}catch(e){}
  applyLang();draw();hl();if(typeof aRes!='undefined'){accRender();mwRender()}}
 $('lang').onclick=()=>setLang(LANG=='fr'?'en':'fr');
-function lsUI(){let n=0;const fl=l=>{const e=document.querySelector('#lang .lf.'+l);n++;return e?e.outerHTML.replace(/ukc(\d)/g,'ukc$1_'+n):''};
- $('lsb').querySelector('.lsf').innerHTML=fl(LANG);document.querySelectorAll('#lsm button').forEach(b=>{b.querySelector('.lsf').innerHTML=fl(b.dataset.l);b.classList.toggle('on',b.dataset.l==LANG)})}
-$('lsb').onclick=e=>{e.stopPropagation();$('lsm').hidden=!$('lsm').hidden};
-document.querySelectorAll('#lsm button').forEach(b=>b.onclick=()=>{$('lsm').hidden=true;setLang(b.dataset.l)});
-addEventListener('click',()=>{$('lsm').hidden=true});addEventListener('keydown',e=>{if(e.key=='Escape')$('lsm').hidden=true});lsUI();
+function lsUI(){$('lsw').dataset.d=LANG=='en'?'x':'f';$('lsw').setAttribute('aria-checked',LANG=='en')}
+$('lsw').onclick=()=>setLang(LANG=='fr'?'en':'fr');$('lsw').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();setLang(LANG=='fr'?'en':'fr')}};lsUI();
 $('thm').value=DK()?'dk':'lt';
 applyLang();
 if(LS.get('app')=='a')setApp('a');
