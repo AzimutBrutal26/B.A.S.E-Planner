@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2a2f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{if(localStorage.getItem('th')!='lt')document.documentElement.classList.add('dk')}catch(e){document.documentElement.classList.add('dk')}</script>
-<title>Base Planner</title>
+<title>Base Planner – prototype</title>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
@@ -840,9 +840,13 @@ $('pf').addEventListener('contextmenu',e=>{e.preventDefault();const P=curP();if(
  let bk=-1,bd=12;if(P.wd)P.wd.forEach((dd,k)=>{const wx=34+(dd-pfm.va)/pfm.span*(pfm.w-42),d=Math.abs(wx-x);if(d<bd){bd=d;bk=k}});
  if(bk>=0){pmmHide();wpMenu(bk,e.clientX,e.clientY);return}
  if(x<34||x>r.width-8)return;
- const L=P.d[P.d.length-1],f=clamp((pfm.va+(x-34)/(pfm.w-42)*pfm.span)/L,0,1),m=$('pmm');
- m.innerHTML='<button data-k="a"><i style="background:#3b82f6"></i>'+LT('Repère A ici','Marker A here')+'</button><button data-k="b"><i style="background:#e11d8a"></i>'+LT('Repère B ici','Marker B here')+'</button>';
- m.querySelectorAll('button').forEach(b=>b.onclick=()=>{pMk[b.dataset.k]=f;if(!pMk.on)pMk.on=true;pmmHide();draw()});
+ const L=P.d[P.d.length-1],dr=pfm.va+(x-34)/(pfm.w-42)*pfm.span,f=clamp(dr/L,0,1),m=$('pmm');
+ m.innerHTML='<button data-k="a"><i style="background:#3b82f6"></i>'+LT('Repère A ici','Marker A here')+'</button><button data-k="b"><i style="background:#e11d8a"></i>'+LT('Repère B ici','Marker B here')+'</button><hr style="border:0;border-top:1px solid rgba(128,128,128,.4);margin:2px 0"><button data-k="j"><i style="background:#94583a"></i>'+(DM=='p'?LT('Décollage ici','Take-off here'):LT('Exit ici','Exit here'))+'</button><button data-k="t"><i style="background:#8795a3"></i>'+LT('Posé ici','Landing here')+'</button>';
+ m.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;pmmHide();
+  if(k=='j'||k=='t'){const wl=P.wd&&P.wd.length;let d=k=='j'?clamp(dr,-20,wl?P.wd[0]-5:L-10):clamp(dr,wl?P.wd[P.wd.length-1]+5:10,L+20);
+   const D=P.d,n=D.length;let q;if(d>=0&&d<=L){const t=interpP(P,d);q=[t.lon,t.lat]}else{const a=d<0?0:n-2,c=d<0?1:n-1,u=(D[c]-D[a])||1,g=(d-D[a])/u;q=[P.lon[a]+(P.lon[c]-P.lon[a])*g,P.lat[a]+(P.lat[c]-P.lat[a])*g]}
+   if(k=='j'){state.jump=q;changed(true)}else{state.target=q;changed(false)}return}
+  pMk[k]=f;if(!pMk.on)pMk.on=true;draw()});
  m.hidden=false;m.style.left=Math.max(4,Math.min(e.clientX,innerWidth-m.offsetWidth-4))+'px';m.style.top=Math.max(4,Math.min(e.clientY,innerHeight-m.offsetHeight-4))+'px'});
 const DK=()=>document.documentElement.classList.contains('dk');
 function setTheme(t){try{localStorage.setItem('th',t)}catch(e){}document.documentElement.classList.toggle('dk',t!='lt');$('thm').value=t=='lt'?'lt':'dk';try{draw();if(typeof aRes!='undefined')accRender()}catch(e){}}
