@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2a2f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2a2f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{if(localStorage.getItem('th')!='lt')document.documentElement.classList.add('dk')}catch(e){document.documentElement.classList.add('dk')}</script>
 <title>Base Planner – prototype</title>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -425,6 +425,10 @@ html body #bwin #lcfg{border-top:1px solid var(--line)!important;padding-top:8px
 @media(max-width:799px){#bwin{max-height:calc(100svh - var(--ph) - 160px)}}
 #cm .ca{display:flex;gap:6px;margin-top:6px}#cm .ca button{flex:1;padding:5px 6px;font-size:12px;white-space:nowrap}
 #cm .ca .pn{width:10px;height:13px;margin-right:6px;vertical-align:-2px}
+
+/* onglets Plan de saut / Accès / Paramètres : angles très légèrement arrondis, sans liseré */
+html body #msw button:not(#rulb):not(#ptab):not(#z1):not(#z2):not(.z3):not(.z4):not(.z5),html body #msw button.on:not(#rulb):not(#ptab):not(#z1):not(#z2):not(.z3):not(.z4):not(.z5){border:0!important;border-width:0!important;box-shadow:none!important;border-radius:4px!important;outline:0!important}
+html body #msw button#rulb:not(#z1):not(#z2):not(.z3):not(.z4):not(.z5),html body #ptab:not(#z1):not(#z2):not(.z3):not(.z4):not(.z5),html body #msw button.on#rulb:not(#z1):not(#z2):not(.z3):not(.z4):not(.z5),html body #ptab.on:not(#z1):not(#z2):not(.z3):not(.z4):not(.z5){border:0!important;border-width:0!important;box-shadow:none!important;border-radius:4px!important;outline:0!important}
 </style>
 
 
@@ -654,7 +658,7 @@ async function search(){
  else{try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));
   const j=await r.json();if(j[0])p=[+j[0].lon,+j[0].lat]}catch(e){}}
  if(!p){say('st','Lieu ou coordonnées introuvables. Format : 45.92, 6.87 (latitude, longitude).','Place or coordinates not found. Format: 45.92, 6.87 (latitude, longitude).');return}
- flyTo(p);place(p);
+ flyTo(p);
 }
 
 mJ.on('dragend',()=>{const l=mJ.getLngLat();state.jump=[l.lng,l.lat];changed(true)});
@@ -1881,4 +1885,6 @@ $('thm').value=DK()?'dk':'lt';
 applyLang();
 if(LS.get('app')=='a')setApp('a');
 g2Btn();
+
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script></body></html>
